@@ -231,7 +231,7 @@ class TicketTriage:
                               urgency=urgency, high_urgency=high, entities=entities, articles=candidates)
         if not candidates:
             result.reason = "нет статьи для предсказанного подтипа"
-        elif self.use_generator:
+        elif self.generator is not None:
             answer = self._ask(text, candidates)
             result.chosen_article = answer["article_id"]
             result.answerable = answer["answerable"]
