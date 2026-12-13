@@ -81,11 +81,19 @@ class TicketTriage:
     def __init__(self, models_dir: str | Path, articles_path: str | Path, device: str | None = None,
                  generator_name: str = "Qwen/Qwen2.5-3B-Instruct",
                  reranker_name: str = "BAAI/bge-reranker-base", use_generator: bool = True,
-                 use_reranker: bool = True, max_new_tokens: int = 220):
+                 use_reranker: bool = True, max_new_tokens: int = 220,
+                 generator_device: str | None = None):
         from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
         self.models_dir = Path(models_dir)
-        self.device = torch.device(device or ("cuda" if torch.cuda.is_available() else "cpu"))
+        available = torch.cuda.device_count() if torch.cuda.is_available() else 0
+        self.device = torch.device(device or ("cuda:0" if available else "cpu"))
+        if generator_device is not None:
+            self.generator_device = generator_device
+        elif available >= 2:
+            self.generator_device = "cuda:1"
+        else:
+            self.generator_device = str(self.device)
         self.max_new_tokens = max_new_tokens
         self.use_generator = use_generator
 
@@ -125,15 +133,15 @@ class TicketTriage:
         try:
             from transformers import BitsAndBytesConfig
             attempts.append(("4-bit " + name, {
-                "device_map": "auto", "torch_dtype": torch.float16,
+                "device_map": {"": self.generator_device}, "torch_dtype": torch.float16,
                 "quantization_config": BitsAndBytesConfig(
                     load_in_4bit=True, bnb_4bit_compute_dtype=torch.float16,
                     bnb_4bit_quant_type="nf4", bnb_4bit_use_double_quant=True)}))
         except Exception as error:
             print(f"4-бит недоступен ({type(error).__name__}), пробую fp16")
-        attempts.append(("fp16 " + name, {"device_map": "auto", "torch_dtype": torch.float16}))
+        attempts.append(("fp16 " + name, {"device_map": {"": self.generator_device}, "torch_dtype": torch.float16}))
         attempts.append(("fp16 Qwen2.5-1.5B", {
-            "device_map": "auto", "torch_dtype": torch.float16,
+            "device_map": {"": self.generator_device}, "torch_dtype": torch.float16,
             "pretrained_model_name_or_path": "Qwen/Qwen2.5-1.5B-Instruct"}))
 
         for label, kwargs in attempts:
@@ -190,7 +198,8 @@ class TicketTriage:
                 f"\n\nExamples:\n{EXAMPLE_OK}\n{EXAMPLE_NO}\n\nWhich article fits? Answer with JSON.")
         messages = [{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": user}]
         prompt = self.generator_tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
-        batch = self.generator_tokenizer(prompt, return_tensors="pt", truncation=True, max_length=2048).to(self.device)
+        batch = self.generator_tokenizer(prompt, return_tensors="pt", truncation=True, max_length=2048).to(
+            self.generator_device)
         with torch.no_grad():
             output = self.generator.generate(**batch, max_new_tokens=self.max_new_tokens, do_sample=False,
                                              pad_token_id=self.generator_tokenizer.eos_token_id)
