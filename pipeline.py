@@ -17,6 +17,7 @@ import torch
 import ner_rules
 
 QUERY_INSTRUCTION = "Represent this sentence for searching relevant passages: "
+MAX_CANDIDATES = 5
 SYSTEM_PROMPT = (
     "You are a telecom support assistant. You receive a customer message and several knowledge base articles.\n"
     "Decide which article, if any, addresses this customer's specific situation, then write a draft reply.\n\n"
@@ -167,11 +168,11 @@ class TicketTriage:
             labels.extend(model.config.id2label[index] for index in logits.argmax(dim=-1).cpu().tolist())
         return labels
 
-    def candidates(self, text: str, sub_intent: str, k: int = 3) -> list[dict]:
-        """Статьи предсказанного подтипа, отсортированные cross-encoder.
+    def candidates(self, text: str, sub_intent: str) -> list[dict]:
+        """Все статьи подтипа в порядке релевантности.
 
-        Никакого добора из других топиков: если подтип предсказан неверно,
-        лучше отказать, чем отвечать по чужой статье.
+        Обрезать до трёх нельзя: у трети подтипов по четыре статьи, и лучшая может оказаться четвёртой.
+        Никакого добора из других топиков: если подтип предсказан неверно, лучше отказать.
         """
         pool = list(dict.fromkeys(self.sub_to_articles.get(sub_intent, [])))
         if not pool:
@@ -179,12 +180,13 @@ class TicketTriage:
         if self.reranker is not None and len(pool) > 1:
             scores = self.reranker.predict([(text, self.by_id[article_id]["document"]) for article_id in pool],
                                            batch_size=16)
-            pool = [article_id for _, article_id in sorted(zip(scores, pool), key=lambda item: -item[0])]
-            relevance = dict(zip(pool, sorted(scores, reverse=True)))
+            ordered = sorted(zip(scores, pool), key=lambda item: -item[0])
+            pool = [article_id for _, article_id in ordered]
+            relevance = {article_id: float(score) for score, article_id in ordered}
         else:
             relevance = {article_id: 0.0 for article_id in pool}
         return [{"article_id": article_id, "title": self.by_id[article_id]["title"],
-                 "score": round(float(relevance.get(article_id, 0.0)), 3)} for article_id in pool[:max(k, 3)]]
+                 "score": round(relevance[article_id], 3)} for article_id in pool[:MAX_CANDIDATES]]
 
     def _ask(self, text: str, candidates: list[dict]) -> dict:
         blocks = []
