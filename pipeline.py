@@ -199,6 +199,25 @@ class TicketTriage:
         return self._parse(answer, [candidate["article_id"] for candidate in candidates])
 
     @staticmethod
+    def _normalize_id(value, allowed: list[str], answer: str = "") -> str | None:
+        """Приводит id статьи к виду KB-000: модель может вернуть номер, текст или id внутри фразы."""
+        if isinstance(value, int):
+            return allowed[value - 1] if 1 <= value <= len(allowed) else None
+        text = str(value or "")
+        for candidate in allowed:
+            if candidate in text:
+                return candidate
+        match = re.search(r"[Aa]rticle\s*(\d+)", text)
+        if match:
+            index = int(match.group(1))
+            if 1 <= index <= len(allowed):
+                return allowed[index - 1]
+        for candidate in allowed:
+            if candidate in answer:
+                return candidate
+        return None
+
+    @staticmethod
     def _parse(answer: str, allowed: list[str]) -> dict:
         match = re.search(r"\{.*\}", answer, re.S)
         payload = {}
@@ -207,10 +226,8 @@ class TicketTriage:
                 payload = json.loads(match.group(0))
             except json.JSONDecodeError:
                 payload = {}
-        chosen = payload.get("article_id")
-        if chosen not in allowed:
-            chosen = None
-        return {"article_id": chosen, "answerable": bool(payload.get("answerable")) and chosen is not None,
+        chosen = TicketTriage._normalize_id(payload.get("article_id"), allowed, answer)
+        return {"article_id": chosen, "answerable": bool(payload.get("answerable", True)) and chosen is not None,
                 "reason": str(payload.get("reason", ""))[:200], "draft": str(payload.get("draft", ""))}
 
     def run(self, text: str) -> TriageResult:
