@@ -43,7 +43,9 @@ EXAMPLE_OK = (
     "Customer: \"My data stopped working after I switched to a new phone.\"\n"
     "Article 1: \"No data after switching SIM\", steps about checking which line is selected for cellular data.\n"
     "Output: {\"article_id\": \"KB-001\", \"answerable\": true, \"reason\": \"article covers data after a device or "
-    "SIM change\", \"draft\": \"...\"}"
+    "SIM change\", \"draft\": \"Your data may be using the wrong line after the phone change. Open Settings, then "
+    "Mobile network, and check that the correct SIM is selected for mobile data. If data still does not work, "
+    "restart the phone and confirm the APN settings match the ones in your account.\"}"
 )
 EXAMPLE_NO = (
     "Customer: \"I want to cancel my Netflix subscription.\"\n"
