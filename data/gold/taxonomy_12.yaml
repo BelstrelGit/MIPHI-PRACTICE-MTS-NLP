@@ -1,0 +1,32 @@
+# Таксономия v4: 12 интентов, 51 подтип
+
+Два уровня: **intent** — куда направить обращение, **sub_intent** — что именно случилось.
+Порог консолидации подтипов — 20 примеров: более редкие слиты в `other` внутри своего интента.
+Правила присвоения — в `rubric_v4.md`.
+
+| intent | что входит | sub_intents |
+|---|---|---|
+| `network_issue` | нет сигнала, обрывы звонков, медленный интернет, hotspot, throttling | slow_data, dropped_calls, hotspot, no_data, poor_reception, no_service, throttling, other |
+| `billing` | неожиданные списания, возвраты, баланс, оплата, объяснение счёта | unexpected_charge, refund_request, balance_check, payment_help, bill_explanation, credits, wrong_amount, other |
+| `account_sim` | вход и пароль, верификация, активация и замена SIM, блокировка | password_reset, sim_activation, sim_replacement, identity_verify, account_locked, other |
+| `roaming` | включение роуминга, роуминг-счета, travel pass, связь за границей | travel_pass, roaming_charges, roaming_coverage, roaming_enable |
+| `plan_changes` | апгрейд, даунгрейд, опции, rollover, отмена, переход к конкуренту | upgrade_plan, cancel_service, add_feature, competitor_switch, rollover, downgrade_plan, other |
+| `technical_support` | ошибки приложений, настройки, обновления ПО | app_error, device_settings, general_troubleshoot, other |
+| `device_issue` | новое устройство, порт номера, voicemail, поломка, ремонт, аксессуары | accessory, new_device, hardware_fault, repair, voicemail_setup, other |
+| `iot_devices` | подключение и сбои датчиков, термостатов, трекеров | iot_connectivity, iot_setup, iot_tracking, other |
+| `security_fraud` | взлом, несанкционированные списания, фишинг, спам-звонки, опасения по безопасности | account_hacked, unauthorized_charge, phishing, spam_calls, security_concern, other |
+| `insurance_warranty` | страховой случай, покрытие, замена по protection plan | coverage_question, claim, other |
+| `business_enterprise` | интеграции, API, корпоративные тарифы, счёт компании | integration_api, team_plan, other |
+| `general_inquiry` | приветствия, благодарности, off-topic | off_topic, other |
+
+`general_inquiry` и `other` — остаточные классы, в macro-F1 не входят.
+
+## Как схема получена
+
+Диагностическая разметка велась по 16 классам (она же лежит в `data/gold/taxonomy_16.yaml` и используется в EDA как карта правил). Затем:
+
+1. 16 классов сгруппированы в 12 интентов: `network_quality` + `data_connectivity` → `network_issue`; `billing_dispute` + `billing_inquiry` → `billing`; `account_access` + `sim_card` → `account_sim`; `plan_change` + `service_cancellation` → `plan_changes`; `technical_support` и `device_issue` остаются раздельно; остальные 5 классов — сами себе интенты.
+2. Подтипы (66 исходных) укрупнены: подтипы с 20+ примерами остаются, остальные сливаются в `other` внутри своего интента.
+3. Итог: 12 интентов, 51 подтип, 45 рабочих (без остаточных). Подтип security_concern добавлен по итогам ручной проверки: опасение без инцидента отделяется от реального взлома.
+
+Маппинг в коде — `PARENT_MAP` и `SUB_TO_PARENT` в `src/tmlib/lexicons.py`, дерево — `TAXONOMY_12`.

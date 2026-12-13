@@ -1,0 +1,2021 @@
+[
+  {
+    "article_id": "KB-001",
+    "intent": "network_issue",
+    "legacy_sub_intent": "no_internet",
+    "sub_intents": [
+      "no_data",
+      "no_service"
+    ],
+    "title": "Mobile data is disabled",
+    "symptoms": [
+      "Mobile internet unavailable",
+      "Wi-Fi still works"
+    ],
+    "troubleshooting_steps": [
+      "Check that cellular data is enabled for the active SIM.",
+      "Toggle airplane mode off if enabled."
+    ],
+    "escalation_conditions": [
+      "Escalate if the issue persists after the steps above or requires account-level access."
+    ],
+    "limitations": [
+      "Synthetic guidance. Availability, charges and account status require operator confirmation."
+    ],
+    "source": "team_kb"
+  },
+  {
+    "article_id": "KB-002",
+    "intent": "network_issue",
+    "legacy_sub_intent": "no_internet",
+    "sub_intents": [
+      "no_data",
+      "no_service"
+    ],
+    "title": "No data after switching SIM",
+    "symptoms": [
+      "Dual SIM",
+      "mobile data stopped after changing line"
+    ],
+    "troubleshooting_steps": [
+      "Check which line is selected for cellular data.",
+      "Select the intended line in cellular settings."
+    ],
+    "escalation_conditions": [
+      "Escalate if the issue persists after the steps above or requires account-level access."
+    ],
+    "limitations": [
+      "Synthetic guidance. Availability, charges and account status require operator confirmation."
+    ],
+    "source": "team_kb"
+  },
+  {
+    "article_id": "KB-003",
+    "intent": "network_issue",
+    "legacy_sub_intent": "no_internet",
+    "sub_intents": [
+      "no_data",
+      "no_service"
+    ],
+    "title": "Internet fails across all apps",
+    "symptoms": [
+      "Full bars but apps cannot connect",
+      "pages do not load"
+    ],
+    "troubleshooting_steps": [
+      "Turn Wi-Fi off briefly to isolate the cellular connection.",
+      "Restart the phone and retest a website."
+    ],
+    "escalation_conditions": [
+      "Escalate if the issue persists after the steps above or requires account-level access."
+    ],
+    "limitations": [
+      "Synthetic guidance. Availability, charges and account status require operator confirmation."
+    ],
+    "source": "team_kb"
+  },
+  {
+    "article_id": "KB-004",
+    "intent": "network_issue",
+    "legacy_sub_intent": "no_internet",
+    "sub_intents": [
+      "no_data",
+      "no_service"
+    ],
+    "title": "Mobile data allowance exhausted",
+    "symptoms": [
+      "Data stopped after heavy usage",
+      "account usage warning"
+    ],
+    "troubleshooting_steps": [
+      "Review your current data allowance in the account portal.",
+      "Ask support to review any account restriction."
+    ],
+    "escalation_conditions": [
+      "Escalate if the issue persists after the steps above or requires account-level access."
+    ],
+    "limitations": [
+      "Synthetic guidance. Availability, charges and account status require operator confirmation."
+    ],
+    "source": "team_kb"
+  },
+  {
+    "article_id": "KB-005",
+    "intent": "network_issue",
+    "legacy_sub_intent": "slow_internet",
+    "sub_intents": [
+      "slow_data",
+      "throttling",
+      "hotspot"
+    ],
+    "title": "Slow data in busy locations",
+    "symptoms": [
+      "Slow mobile internet in crowded venue",
+      "speed varies by time"
+    ],
+    "troubleshooting_steps": [
+      "Compare speed in a quieter location at a different time.",
+      "Record the time and approximate area of repeat failures."
+    ],
+    "escalation_conditions": [
+      "Escalate if the issue persists after the steps above or requires account-level access."
+    ],
+    "limitations": [
+      "Synthetic guidance. Availability, charges and account status require operator confirmation."
+    ],
+    "source": "team_kb"
+  },
+  {
+    "article_id": "KB-006",
+    "intent": "network_issue",
+    "legacy_sub_intent": "slow_internet",
+    "sub_intents": [
+      "slow_data",
+      "throttling",
+      "hotspot"
+    ],
+    "title": "Only one app buffers",
+    "symptoms": [
+      "Streaming buffers but other apps work"
+    ],
+    "troubleshooting_steps": [
+      "Try another website or app on the same connection.",
+      "Check whether data saver is restricting the affected app."
+    ],
+    "escalation_conditions": [
+      "Escalate if the issue persists after the steps above or requires account-level access."
+    ],
+    "limitations": [
+      "Synthetic guidance. Availability, charges and account status require operator confirmation."
+    ],
+    "source": "team_kb"
+  },
+  {
+    "article_id": "KB-007",
+    "intent": "network_issue",
+    "legacy_sub_intent": "slow_internet",
+    "sub_intents": [
+      "slow_data",
+      "throttling",
+      "hotspot"
+    ],
+    "title": "Data slows after a usage limit",
+    "symptoms": [
+      "Slow data after using allowance",
+      "download speed reduced"
+    ],
+    "troubleshooting_steps": [
+      "Review usage and speed terms in the account portal.",
+      "Ask support to confirm any applicable data limit."
+    ],
+    "escalation_conditions": [
+      "Escalate if the issue persists after the steps above or requires account-level access."
+    ],
+    "limitations": [
+      "Synthetic guidance. Availability, charges and account status require operator confirmation."
+    ],
+    "source": "team_kb"
+  },
+  {
+    "article_id": "KB-008",
+    "intent": "network_issue",
+    "legacy_sub_intent": "slow_internet",
+    "sub_intents": [
+      "slow_data",
+      "throttling",
+      "hotspot"
+    ],
+    "title": "Slow data while tethering",
+    "symptoms": [
+      "Hotspot or tethered laptop is slow"
+    ],
+    "troubleshooting_steps": [
+      "Test the same service directly on the phone.",
+      "Disconnect unused hotspot clients and test again."
+    ],
+    "escalation_conditions": [
+      "Escalate if the issue persists after the steps above or requires account-level access."
+    ],
+    "limitations": [
+      "Synthetic guidance. Availability, charges and account status require operator confirmation."
+    ],
+    "source": "team_kb"
+  },
+  {
+    "article_id": "KB-009",
+    "intent": "network_issue",
+    "legacy_sub_intent": "poor_signal",
+    "sub_intents": [
+      "poor_reception",
+      "no_service"
+    ],
+    "title": "Weak indoor reception",
+    "symptoms": [
+      "Weak bars inside",
+      "coverage improves outdoors"
+    ],
+    "troubleshooting_steps": [
+      "Check whether signal improves near a window or outside.",
+      "Note the approximate location and when signal drops."
+    ],
+    "escalation_conditions": [
+      "Escalate if the issue persists after the steps above or requires account-level access."
+    ],
+    "limitations": [
+      "Synthetic guidance. Availability, charges and account status require operator confirmation."
+    ],
+    "source": "team_kb"
+  },
+  {
+    "article_id": "KB-010",
+    "intent": "network_issue",
+    "legacy_sub_intent": "poor_signal",
+    "sub_intents": [
+      "poor_reception",
+      "no_service"
+    ],
+    "title": "Loss of signal at multiple locations",
+    "symptoms": [
+      "Phone shows no service across locations"
+    ],
+    "troubleshooting_steps": [
+      "Check that airplane mode is off and the line is enabled.",
+      "Restart the phone and record whether service returns."
+    ],
+    "escalation_conditions": [
+      "Escalate if the issue persists after the steps above or requires account-level access."
+    ],
+    "limitations": [
+      "Synthetic guidance. Availability, charges and account status require operator confirmation."
+    ],
+    "source": "team_kb"
+  },
+  {
+    "article_id": "KB-011",
+    "intent": "network_issue",
+    "legacy_sub_intent": "poor_signal",
+    "sub_intents": [
+      "poor_reception",
+      "no_service"
+    ],
+    "title": "One handset has weak signal",
+    "symptoms": [
+      "Poor reception on one device",
+      "nearby phones work"
+    ],
+    "troubleshooting_steps": [
+      "Compare reception with a compatible phone on the same network.",
+      "Check for an available device software update."
+    ],
+    "escalation_conditions": [
+      "Escalate if the issue persists after the steps above or requires account-level access."
+    ],
+    "limitations": [
+      "Synthetic guidance. Availability, charges and account status require operator confirmation."
+    ],
+    "source": "team_kb"
+  },
+  {
+    "article_id": "KB-012",
+    "intent": "network_issue",
+    "legacy_sub_intent": "poor_signal",
+    "sub_intents": [
+      "poor_reception",
+      "no_service"
+    ],
+    "title": "Coverage changed in one area",
+    "symptoms": [
+      "Weak signal in neighborhood",
+      "previously worked"
+    ],
+    "troubleshooting_steps": [
+      "Record the affected area and start time.",
+      "Ask support to check known coverage issues for that area."
+    ],
+    "escalation_conditions": [
+      "Escalate if the issue persists after the steps above or requires account-level access."
+    ],
+    "limitations": [
+      "Synthetic guidance. Availability, charges and account status require operator confirmation."
+    ],
+    "source": "team_kb"
+  },
+  {
+    "article_id": "KB-013",
+    "intent": "network_issue",
+    "legacy_sub_intent": "dropped_calls",
+    "sub_intents": [
+      "dropped_calls"
+    ],
+    "title": "Calls disconnect during movement",
+    "symptoms": [
+      "Calls cut out on commute or between locations"
+    ],
+    "troubleshooting_steps": [
+      "Record the approximate locations where calls disconnect.",
+      "Try a call while stationary where reception is stronger."
+    ],
+    "escalation_conditions": [
+      "Escalate if the issue persists after the steps above or requires account-level access."
+    ],
+    "limitations": [
+      "Synthetic guidance. Availability, charges and account status require operator confirmation."
+    ],
+    "source": "team_kb"
+  },
+  {
+    "article_id": "KB-014",
+    "intent": "network_issue",
+    "legacy_sub_intent": "dropped_calls",
+    "sub_intents": [
+      "dropped_calls"
+    ],
+    "title": "Calls drop at home",
+    "symptoms": [
+      "Dropped voice calls indoors",
+      "poor call quality"
+    ],
+    "troubleshooting_steps": [
+      "Test a call near a window.",
+      "Check whether the phone and account support Wi-Fi calling."
+    ],
+    "escalation_conditions": [
+      "Escalate if the issue persists after the steps above or requires account-level access."
+    ],
+    "limitations": [
+      "Synthetic guidance. Availability, charges and account status require operator confirmation."
+    ],
+    "source": "team_kb"
+  },
+  {
+    "article_id": "KB-015",
+    "intent": "network_issue",
+    "legacy_sub_intent": "dropped_calls",
+    "sub_intents": [
+      "dropped_calls"
+    ],
+    "title": "Only one destination disconnects",
+    "symptoms": [
+      "Calls drop to one number",
+      "other calls work"
+    ],
+    "troubleshooting_steps": [
+      "Test a call to a different known number.",
+      "Record when the affected calls disconnected for support."
+    ],
+    "escalation_conditions": [
+      "Escalate if the issue persists after the steps above or requires account-level access."
+    ],
+    "limitations": [
+      "Synthetic guidance. Availability, charges and account status require operator confirmation."
+    ],
+    "source": "team_kb"
+  },
+  {
+    "article_id": "KB-016",
+    "intent": "network_issue",
+    "legacy_sub_intent": "dropped_calls",
+    "sub_intents": [
+      "dropped_calls"
+    ],
+    "title": "Calls disconnect after changing handset",
+    "symptoms": [
+      "Calls end early after device or SIM change"
+    ],
+    "troubleshooting_steps": [
+      "Check for available device and carrier settings updates.",
+      "Restart the handset and retest a normal voice call."
+    ],
+    "escalation_conditions": [
+      "Escalate if the issue persists after the steps above or requires account-level access."
+    ],
+    "limitations": [
+      "Synthetic guidance. Availability, charges and account status require operator confirmation."
+    ],
+    "source": "team_kb"
+  },
+  {
+    "article_id": "KB-017",
+    "intent": "billing",
+    "legacy_sub_intent": "unexpected_charge",
+    "sub_intents": [
+      "unexpected_charge",
+      "wrong_amount"
+    ],
+    "title": "Unrecognized bill item",
+    "symptoms": [
+      "Unexpected fee or charge on invoice"
+    ],
+    "troubleshooting_steps": [
+      "Review the itemized bill in the account portal.",
+      "Record the charge date and description for billing."
+    ],
+    "escalation_conditions": [
+      "Escalate if the issue persists after the steps above or requires account-level access."
+    ],
+    "limitations": [
+      "Synthetic guidance. Availability, charges and account status require operator confirmation."
+    ],
+    "source": "team_kb"
+  },
+  {
+    "article_id": "KB-018",
+    "intent": "billing",
+    "legacy_sub_intent": "unexpected_charge",
+    "sub_intents": [
+      "unexpected_charge",
+      "wrong_amount"
+    ],
+    "title": "Higher bill after changing plan",
+    "symptoms": [
+      "Bill increased after switch",
+      "partial month charges"
+    ],
+    "troubleshooting_steps": [
+      "Compare service dates and line items before and after the change.",
+      "Ask billing to explain the applicable plan terms."
+    ],
+    "escalation_conditions": [
+      "Escalate if the issue persists after the steps above or requires account-level access."
+    ],
+    "limitations": [
+      "Synthetic guidance. Availability, charges and account status require operator confirmation."
+    ],
+    "source": "team_kb"
+  },
+  {
+    "article_id": "KB-019",
+    "intent": "billing",
+    "legacy_sub_intent": "unexpected_charge",
+    "sub_intents": [
+      "unexpected_charge",
+      "wrong_amount"
+    ],
+    "title": "Unexpected international data charge",
+    "symptoms": [
+      "Roaming fee or overseas data on invoice"
+    ],
+    "troubleshooting_steps": [
+      "Compare the billed dates with your travel dates.",
+      "Ask billing to verify what roaming coverage applied."
+    ],
+    "escalation_conditions": [
+      "Escalate if the issue persists after the steps above or requires account-level access."
+    ],
+    "limitations": [
+      "Synthetic guidance. Availability, charges and account status require operator confirmation."
+    ],
+    "source": "team_kb"
+  },
+  {
+    "article_id": "KB-020",
+    "intent": "billing",
+    "legacy_sub_intent": "unexpected_charge",
+    "sub_intents": [
+      "unexpected_charge",
+      "wrong_amount"
+    ],
+    "title": "Unexpected add-on or subscription",
+    "symptoms": [
+      "Recurring add-on fee",
+      "add-on not recognized"
+    ],
+    "troubleshooting_steps": [
+      "Check active add-ons in the account portal.",
+      "Ask billing to verify when the add-on was applied."
+    ],
+    "escalation_conditions": [
+      "Escalate if the issue persists after the steps above or requires account-level access."
+    ],
+    "limitations": [
+      "Synthetic guidance. Availability, charges and account status require operator confirmation."
+    ],
+    "source": "team_kb"
+  },
+  {
+    "article_id": "KB-021",
+    "intent": "billing",
+    "legacy_sub_intent": "payment_issue",
+    "sub_intents": [
+      "payment_help"
+    ],
+    "title": "Payment is declined",
+    "symptoms": [
+      "Card declined",
+      "unable to pay current bill"
+    ],
+    "troubleshooting_steps": [
+      "Check whether the portal offers another payment method.",
+      "Check with your payment provider for a decline notice."
+    ],
+    "escalation_conditions": [
+      "Escalate if the issue persists after the steps above or requires account-level access."
+    ],
+    "limitations": [
+      "Synthetic guidance. Availability, charges and account status require operator confirmation."
+    ],
+    "source": "team_kb"
+  },
+  {
+    "article_id": "KB-022",
+    "intent": "billing",
+    "legacy_sub_intent": "payment_issue",
+    "sub_intents": [
+      "payment_help"
+    ],
+    "title": "Payment is pending",
+    "symptoms": [
+      "Payment processing",
+      "balance still shown"
+    ],
+    "troubleshooting_steps": [
+      "Check the payment status and timestamp in the portal.",
+      "Avoid submitting a duplicate payment while pending."
+    ],
+    "escalation_conditions": [
+      "Escalate if the issue persists after the steps above or requires account-level access."
+    ],
+    "limitations": [
+      "Synthetic guidance. Availability, charges and account status require operator confirmation."
+    ],
+    "source": "team_kb"
+  },
+  {
+    "article_id": "KB-023",
+    "intent": "billing",
+    "legacy_sub_intent": "payment_issue",
+    "sub_intents": [
+      "payment_help"
+    ],
+    "title": "Duplicate payment",
+    "symptoms": [
+      "Charged twice during a payment",
+      "two bank entries"
+    ],
+    "troubleshooting_steps": [
+      "Compare whether both transactions are posted or one is pending.",
+      "Ask billing to reconcile the transactions securely."
+    ],
+    "escalation_conditions": [
+      "Escalate if the issue persists after the steps above or requires account-level access."
+    ],
+    "limitations": [
+      "Synthetic guidance. Availability, charges and account status require operator confirmation."
+    ],
+    "source": "team_kb"
+  },
+  {
+    "article_id": "KB-024",
+    "intent": "billing",
+    "legacy_sub_intent": "payment_issue",
+    "sub_intents": [
+      "payment_help"
+    ],
+    "title": "Payment method update fails",
+    "symptoms": [
+      "Unable to add or change payment method"
+    ],
+    "troubleshooting_steps": [
+      "Open payment settings through the account portal.",
+      "Ask billing for a supported alternative if the portal rejects it."
+    ],
+    "escalation_conditions": [
+      "Escalate if the issue persists after the steps above or requires account-level access."
+    ],
+    "limitations": [
+      "Synthetic guidance. Availability, charges and account status require operator confirmation."
+    ],
+    "source": "team_kb"
+  },
+  {
+    "article_id": "KB-025",
+    "intent": "billing",
+    "legacy_sub_intent": "refund",
+    "sub_intents": [
+      "refund_request",
+      "credits"
+    ],
+    "title": "Refund for a disputed charge",
+    "symptoms": [
+      "Request to get money back for contested bill item"
+    ],
+    "troubleshooting_steps": [
+      "Record the disputed line item and date.",
+      "Ask billing to review refund eligibility through a secure channel."
+    ],
+    "escalation_conditions": [
+      "Escalate if the issue persists after the steps above or requires account-level access."
+    ],
+    "limitations": [
+      "Synthetic guidance. Availability, charges and account status require operator confirmation."
+    ],
+    "source": "team_kb"
+  },
+  {
+    "article_id": "KB-026",
+    "intent": "billing",
+    "legacy_sub_intent": "refund",
+    "sub_intents": [
+      "refund_request",
+      "credits"
+    ],
+    "title": "Refund status",
+    "symptoms": [
+      "Approved refund has not appeared",
+      "missing credit"
+    ],
+    "troubleshooting_steps": [
+      "Check the refund reference and issue date in the portal.",
+      "Ask billing to confirm the status of the recorded refund."
+    ],
+    "escalation_conditions": [
+      "Escalate if the issue persists after the steps above or requires account-level access."
+    ],
+    "limitations": [
+      "Synthetic guidance. Availability, charges and account status require operator confirmation."
+    ],
+    "source": "team_kb"
+  },
+  {
+    "article_id": "KB-027",
+    "intent": "billing",
+    "legacy_sub_intent": "refund",
+    "sub_intents": [
+      "refund_request",
+      "credits"
+    ],
+    "title": "Credit for a service interruption",
+    "symptoms": [
+      "Request compensation after an outage"
+    ],
+    "troubleshooting_steps": [
+      "Document the affected service and dates of interruption.",
+      "Ask support to review any applicable credit terms."
+    ],
+    "escalation_conditions": [
+      "Escalate if the issue persists after the steps above or requires account-level access."
+    ],
+    "limitations": [
+      "Synthetic guidance. Availability, charges and account status require operator confirmation."
+    ],
+    "source": "team_kb"
+  },
+  {
+    "article_id": "KB-028",
+    "intent": "billing",
+    "legacy_sub_intent": "refund",
+    "sub_intents": [
+      "refund_request",
+      "credits"
+    ],
+    "title": "Refund for duplicate posted payment",
+    "symptoms": [
+      "Request reversal of one of two posted payments"
+    ],
+    "troubleshooting_steps": [
+      "Confirm which transactions are fully posted.",
+      "Ask billing to review the duplicate through a secure channel."
+    ],
+    "escalation_conditions": [
+      "Escalate if the issue persists after the steps above or requires account-level access."
+    ],
+    "limitations": [
+      "Synthetic guidance. Availability, charges and account status require operator confirmation."
+    ],
+    "source": "team_kb"
+  },
+  {
+    "article_id": "KB-029",
+    "intent": "account_sim",
+    "legacy_sub_intent": "sim_activation",
+    "sub_intents": [
+      "sim_activation",
+      "sim_replacement"
+    ],
+    "title": "Physical SIM activation",
+    "symptoms": [
+      "New SIM shows inactive",
+      "SIM not working"
+    ],
+    "troubleshooting_steps": [
+      "Confirm the device recognizes the SIM in cellular settings.",
+      "Ask support to verify activation status securely."
+    ],
+    "escalation_conditions": [
+      "Escalate if the issue persists after the steps above or requires account-level access."
+    ],
+    "limitations": [
+      "Synthetic guidance. Availability, charges and account status require operator confirmation."
+    ],
+    "source": "team_kb"
+  },
+  {
+    "article_id": "KB-030",
+    "intent": "account_sim",
+    "legacy_sub_intent": "sim_activation",
+    "sub_intents": [
+      "sim_activation",
+      "sim_replacement"
+    ],
+    "title": "eSIM setup",
+    "symptoms": [
+      "eSIM installation or activation failure"
+    ],
+    "troubleshooting_steps": [
+      "Check that the handset supports eSIM and has a stable connection.",
+      "Follow the official activation instructions."
+    ],
+    "escalation_conditions": [
+      "Escalate if the issue persists after the steps above or requires account-level access."
+    ],
+    "limitations": [
+      "Synthetic guidance. Availability, charges and account status require operator confirmation."
+    ],
+    "source": "team_kb"
+  },
+  {
+    "article_id": "KB-031",
+    "intent": "account_sim",
+    "legacy_sub_intent": "sim_activation",
+    "sub_intents": [
+      "sim_activation",
+      "sim_replacement"
+    ],
+    "title": "SIM not detected",
+    "symptoms": [
+      "SIM missing or not recognized by handset"
+    ],
+    "troubleshooting_steps": [
+      "Turn off the handset before checking whether the physical SIM is seated.",
+      "Ask support about replacement if it stays undetected."
+    ],
+    "escalation_conditions": [
+      "Escalate if the issue persists after the steps above or requires account-level access."
+    ],
+    "limitations": [
+      "Synthetic guidance. Availability, charges and account status require operator confirmation."
+    ],
+    "source": "team_kb"
+  },
+  {
+    "article_id": "KB-032",
+    "intent": "account_sim",
+    "legacy_sub_intent": "sim_activation",
+    "sub_intents": [
+      "sim_activation",
+      "sim_replacement"
+    ],
+    "title": "Transferred number has no service",
+    "symptoms": [
+      "New SIM after porting",
+      "line not active"
+    ],
+    "troubleshooting_steps": [
+      "Check the number transfer status through the portal.",
+      "Ask support to verify the line if transfer is marked complete."
+    ],
+    "escalation_conditions": [
+      "Escalate if the issue persists after the steps above or requires account-level access."
+    ],
+    "limitations": [
+      "Synthetic guidance. Availability, charges and account status require operator confirmation."
+    ],
+    "source": "team_kb"
+  },
+  {
+    "article_id": "KB-033",
+    "intent": "account_sim",
+    "legacy_sub_intent": "sim_lost",
+    "sub_intents": [
+      "sim_replacement"
+    ],
+    "title": "Lost or stolen SIM",
+    "symptoms": [
+      "Lost SIM or stolen phone",
+      "risk of misuse"
+    ],
+    "troubleshooting_steps": [
+      "Contact support promptly to request suspension of the affected line.",
+      "Ask about secure replacement and review recent usage."
+    ],
+    "escalation_conditions": [
+      "Escalate if the issue persists after the steps above or requires account-level access."
+    ],
+    "limitations": [
+      "Synthetic guidance. Availability, charges and account status require operator confirmation."
+    ],
+    "source": "team_kb"
+  },
+  {
+    "article_id": "KB-034",
+    "intent": "account_sim",
+    "legacy_sub_intent": "sim_lost",
+    "sub_intents": [
+      "sim_replacement"
+    ],
+    "title": "Lost device with eSIM",
+    "symptoms": [
+      "Missing handset uses a digital SIM"
+    ],
+    "troubleshooting_steps": [
+      "Ask support to secure the affected line through an official channel.",
+      "Ask about transferring the eSIM to a replacement handset."
+    ],
+    "escalation_conditions": [
+      "Escalate if the issue persists after the steps above or requires account-level access."
+    ],
+    "limitations": [
+      "Synthetic guidance. Availability, charges and account status require operator confirmation."
+    ],
+    "source": "team_kb"
+  },
+  {
+    "article_id": "KB-035",
+    "intent": "account_sim",
+    "legacy_sub_intent": "sim_lost",
+    "sub_intents": [
+      "sim_replacement"
+    ],
+    "title": "Replacement after recovery",
+    "symptoms": [
+      "Missing SIM found after suspension or replacement"
+    ],
+    "troubleshooting_steps": [
+      "Ask support to confirm which SIM is active.",
+      "Use official support to restore or replace the line safely."
+    ],
+    "escalation_conditions": [
+      "Escalate if the issue persists after the steps above or requires account-level access."
+    ],
+    "limitations": [
+      "Synthetic guidance. Availability, charges and account status require operator confirmation."
+    ],
+    "source": "team_kb"
+  },
+  {
+    "article_id": "KB-036",
+    "intent": "account_sim",
+    "legacy_sub_intent": "sim_lost",
+    "sub_intents": [
+      "sim_replacement"
+    ],
+    "title": "Suspicious use after SIM loss",
+    "symptoms": [
+      "Unexpected usage following a lost SIM"
+    ],
+    "troubleshooting_steps": [
+      "Contact support promptly through a secure channel.",
+      "Ask for line protection and a review of recent activity."
+    ],
+    "escalation_conditions": [
+      "Escalate if the issue persists after the steps above or requires account-level access."
+    ],
+    "limitations": [
+      "Synthetic guidance. Availability, charges and account status require operator confirmation."
+    ],
+    "source": "team_kb"
+  },
+  {
+    "article_id": "KB-037",
+    "intent": "account_sim",
+    "legacy_sub_intent": "account_access",
+    "sub_intents": [
+      "password_reset",
+      "account_locked",
+      "identity_verify"
+    ],
+    "title": "Forgotten account password",
+    "symptoms": [
+      "Can't sign into portal",
+      "forgotten password"
+    ],
+    "troubleshooting_steps": [
+      "Open the account portal and use its password recovery option.",
+      "Contact support securely if recovery method is unavailable."
+    ],
+    "escalation_conditions": [
+      "Escalate if the issue persists after the steps above or requires account-level access."
+    ],
+    "limitations": [
+      "Synthetic guidance. Availability, charges and account status require operator confirmation."
+    ],
+    "source": "team_kb"
+  },
+  {
+    "article_id": "KB-038",
+    "intent": "account_sim",
+    "legacy_sub_intent": "account_access",
+    "sub_intents": [
+      "password_reset",
+      "account_locked",
+      "identity_verify"
+    ],
+    "title": "Account locked",
+    "symptoms": [
+      "Sign-in blocked after repeated attempts"
+    ],
+    "troubleshooting_steps": [
+      "Use the official account recovery guidance for a locked account.",
+      "Ask support for secure recovery if the lock persists."
+    ],
+    "escalation_conditions": [
+      "Escalate if the issue persists after the steps above or requires account-level access."
+    ],
+    "limitations": [
+      "Synthetic guidance. Availability, charges and account status require operator confirmation."
+    ],
+    "source": "team_kb"
+  },
+  {
+    "article_id": "KB-039",
+    "intent": "account_sim",
+    "legacy_sub_intent": "account_access",
+    "sub_intents": [
+      "password_reset",
+      "account_locked",
+      "identity_verify"
+    ],
+    "title": "App login issue",
+    "symptoms": [
+      "Mobile app can't sign in but portal works"
+    ],
+    "troubleshooting_steps": [
+      "Check for an update to the official app.",
+      "Try the official web portal to isolate the problem."
+    ],
+    "escalation_conditions": [
+      "Escalate if the issue persists after the steps above or requires account-level access."
+    ],
+    "limitations": [
+      "Synthetic guidance. Availability, charges and account status require operator confirmation."
+    ],
+    "source": "team_kb"
+  },
+  {
+    "article_id": "KB-040",
+    "intent": "account_sim",
+    "legacy_sub_intent": "account_access",
+    "sub_intents": [
+      "password_reset",
+      "account_locked",
+      "identity_verify"
+    ],
+    "title": "Recovery contact unavailable",
+    "symptoms": [
+      "Lost access to old email or phone for sign-in"
+    ],
+    "troubleshooting_steps": [
+      "Use the official support channel to ask about account recovery.",
+      "Ask which identity verification methods are accepted."
+    ],
+    "escalation_conditions": [
+      "Escalate if the issue persists after the steps above or requires account-level access."
+    ],
+    "limitations": [
+      "Synthetic guidance. Availability, charges and account status require operator confirmation."
+    ],
+    "source": "team_kb"
+  },
+  {
+    "article_id": "KB-041",
+    "intent": "roaming",
+    "legacy_sub_intent": "roaming_activation",
+    "sub_intents": [
+      "roaming_enable",
+      "travel_pass"
+    ],
+    "title": "Enable roaming before travel",
+    "symptoms": [
+      "Travel planned",
+      "wants to activate roaming"
+    ],
+    "troubleshooting_steps": [
+      "Check destination coverage and terms in the portal.",
+      "Confirm the line supports roaming before enabling the setting."
+    ],
+    "escalation_conditions": [
+      "Escalate if the issue persists after the steps above or requires account-level access."
+    ],
+    "limitations": [
+      "Synthetic guidance. Availability, charges and account status require operator confirmation."
+    ],
+    "source": "team_kb"
+  },
+  {
+    "article_id": "KB-042",
+    "intent": "roaming",
+    "legacy_sub_intent": "roaming_activation",
+    "sub_intents": [
+      "roaming_enable",
+      "travel_pass"
+    ],
+    "title": "Roaming for a secondary SIM",
+    "symptoms": [
+      "Enable overseas data on selected line"
+    ],
+    "troubleshooting_steps": [
+      "Check which SIM is selected for data while traveling.",
+      "Review destination coverage for that line first."
+    ],
+    "escalation_conditions": [
+      "Escalate if the issue persists after the steps above or requires account-level access."
+    ],
+    "limitations": [
+      "Synthetic guidance. Availability, charges and account status require operator confirmation."
+    ],
+    "source": "team_kb"
+  },
+  {
+    "article_id": "KB-043",
+    "intent": "roaming",
+    "legacy_sub_intent": "roaming_activation",
+    "sub_intents": [
+      "roaming_enable",
+      "travel_pass"
+    ],
+    "title": "International voice and SMS setup",
+    "symptoms": [
+      "Needs calls or texts while abroad"
+    ],
+    "troubleshooting_steps": [
+      "Check voice and SMS availability for the destination.",
+      "Ask support whether line provisioning is required."
+    ],
+    "escalation_conditions": [
+      "Escalate if the issue persists after the steps above or requires account-level access."
+    ],
+    "limitations": [
+      "Synthetic guidance. Availability, charges and account status require operator confirmation."
+    ],
+    "source": "team_kb"
+  },
+  {
+    "article_id": "KB-044",
+    "intent": "roaming",
+    "legacy_sub_intent": "roaming_activation",
+    "sub_intents": [
+      "roaming_enable",
+      "travel_pass"
+    ],
+    "title": "Manage roaming costs before travel",
+    "symptoms": [
+      "Considering roaming plan or data access abroad"
+    ],
+    "troubleshooting_steps": [
+      "Review destination rates and eligibility in the portal.",
+      "Ask support when the selected option takes effect."
+    ],
+    "escalation_conditions": [
+      "Escalate if the issue persists after the steps above or requires account-level access."
+    ],
+    "limitations": [
+      "Synthetic guidance. Availability, charges and account status require operator confirmation."
+    ],
+    "source": "team_kb"
+  },
+  {
+    "article_id": "KB-045",
+    "intent": "roaming",
+    "legacy_sub_intent": "roaming_issue",
+    "sub_intents": [
+      "roaming_coverage",
+      "roaming_charges"
+    ],
+    "title": "Mobile data fails abroad",
+    "symptoms": [
+      "Data roaming enabled but internet unavailable overseas"
+    ],
+    "troubleshooting_steps": [
+      "Check that roaming is enabled on the intended line.",
+      "Reconnect to the network after checking roaming terms."
+    ],
+    "escalation_conditions": [
+      "Escalate if the issue persists after the steps above or requires account-level access."
+    ],
+    "limitations": [
+      "Synthetic guidance. Availability, charges and account status require operator confirmation."
+    ],
+    "source": "team_kb"
+  },
+  {
+    "article_id": "KB-046",
+    "intent": "roaming",
+    "legacy_sub_intent": "roaming_issue",
+    "sub_intents": [
+      "roaming_coverage",
+      "roaming_charges"
+    ],
+    "title": "Cannot register on a foreign network",
+    "symptoms": [
+      "No network while abroad",
+      "no partner network showing"
+    ],
+    "troubleshooting_steps": [
+      "Use automatic network selection in mobile settings.",
+      "Ask support which networks are supported for the destination."
+    ],
+    "escalation_conditions": [
+      "Escalate if the issue persists after the steps above or requires account-level access."
+    ],
+    "limitations": [
+      "Synthetic guidance. Availability, charges and account status require operator confirmation."
+    ],
+    "source": "team_kb"
+  },
+  {
+    "article_id": "KB-047",
+    "intent": "roaming",
+    "legacy_sub_intent": "roaming_issue",
+    "sub_intents": [
+      "roaming_coverage",
+      "roaming_charges"
+    ],
+    "title": "Roaming calls or SMS fail",
+    "symptoms": [
+      "Can use data abroad but calls or texts fail"
+    ],
+    "troubleshooting_steps": [
+      "Check voice and SMS support for the destination.",
+      "Record the operator shown and the affected call type."
+    ],
+    "escalation_conditions": [
+      "Escalate if the issue persists after the steps above or requires account-level access."
+    ],
+    "limitations": [
+      "Synthetic guidance. Availability, charges and account status require operator confirmation."
+    ],
+    "source": "team_kb"
+  },
+  {
+    "article_id": "KB-048",
+    "intent": "roaming",
+    "legacy_sub_intent": "roaming_issue",
+    "sub_intents": [
+      "roaming_coverage",
+      "roaming_charges"
+    ],
+    "title": "Roaming only fails near a border",
+    "symptoms": [
+      "Unexpected foreign network near border",
+      "unstable service"
+    ],
+    "troubleshooting_steps": [
+      "Check which network the device is connected to.",
+      "Review roaming settings and possible charges."
+    ],
+    "escalation_conditions": [
+      "Escalate if the issue persists after the steps above or requires account-level access."
+    ],
+    "limitations": [
+      "Synthetic guidance. Availability, charges and account status require operator confirmation."
+    ],
+    "source": "team_kb"
+  },
+  {
+    "article_id": "KB-049",
+    "intent": "plan_changes",
+    "legacy_sub_intent": "change_plan",
+    "sub_intents": [
+      "upgrade_plan",
+      "downgrade_plan",
+      "add_feature",
+      "rollover"
+    ],
+    "title": "Switch to a different plan",
+    "symptoms": [
+      "Wants to upgrade, downgrade, or switch tariff"
+    ],
+    "troubleshooting_steps": [
+      "Compare available options in the account portal.",
+      "Confirm the effective date and billing impact before agreeing."
+    ],
+    "escalation_conditions": [
+      "Escalate if the issue persists after the steps above or requires account-level access."
+    ],
+    "limitations": [
+      "Synthetic guidance. Availability, charges and account status require operator confirmation."
+    ],
+    "source": "team_kb"
+  },
+  {
+    "article_id": "KB-050",
+    "intent": "plan_changes",
+    "legacy_sub_intent": "change_plan",
+    "sub_intents": [
+      "upgrade_plan",
+      "downgrade_plan",
+      "add_feature",
+      "rollover"
+    ],
+    "title": "Increase data allowance",
+    "symptoms": [
+      "Needs more data or higher limit"
+    ],
+    "troubleshooting_steps": [
+      "Check current usage in the portal.",
+      "Compare eligible options and confirm when a change applies."
+    ],
+    "escalation_conditions": [
+      "Escalate if the issue persists after the steps above or requires account-level access."
+    ],
+    "limitations": [
+      "Synthetic guidance. Availability, charges and account status require operator confirmation."
+    ],
+    "source": "team_kb"
+  },
+  {
+    "article_id": "KB-051",
+    "intent": "plan_changes",
+    "legacy_sub_intent": "change_plan",
+    "sub_intents": [
+      "upgrade_plan",
+      "downgrade_plan",
+      "add_feature",
+      "rollover"
+    ],
+    "title": "Reduce monthly cost",
+    "symptoms": [
+      "Wants a cheaper plan or less data"
+    ],
+    "troubleshooting_steps": [
+      "Compare current usage with lower-allowance options.",
+      "Ask support about eligibility and effect on benefits."
+    ],
+    "escalation_conditions": [
+      "Escalate if the issue persists after the steps above or requires account-level access."
+    ],
+    "limitations": [
+      "Synthetic guidance. Availability, charges and account status require operator confirmation."
+    ],
+    "source": "team_kb"
+  },
+  {
+    "article_id": "KB-052",
+    "intent": "plan_changes",
+    "legacy_sub_intent": "change_plan",
+    "sub_intents": [
+      "upgrade_plan",
+      "downgrade_plan",
+      "add_feature",
+      "rollover"
+    ],
+    "title": "Change one line in a family plan",
+    "symptoms": [
+      "Multi-line account",
+      "change only one member's plan"
+    ],
+    "troubleshooting_steps": [
+      "Check which line the proposed change applies to.",
+      "Ask whether shared features or discounts would change."
+    ],
+    "escalation_conditions": [
+      "Escalate if the issue persists after the steps above or requires account-level access."
+    ],
+    "limitations": [
+      "Synthetic guidance. Availability, charges and account status require operator confirmation."
+    ],
+    "source": "team_kb"
+  },
+  {
+    "article_id": "KB-053",
+    "intent": "plan_changes",
+    "legacy_sub_intent": "cancel_plan",
+    "sub_intents": [
+      "cancel_service",
+      "competitor_switch"
+    ],
+    "title": "Cancel a service plan",
+    "symptoms": [
+      "Customer wants to cancel mobile service"
+    ],
+    "troubleshooting_steps": [
+      "Check cancellation terms and effective date for the line.",
+      "Ask support to confirm final billing items before canceling."
+    ],
+    "escalation_conditions": [
+      "Escalate if the issue persists after the steps above or requires account-level access."
+    ],
+    "limitations": [
+      "Synthetic guidance. Availability, charges and account status require operator confirmation."
+    ],
+    "source": "team_kb"
+  },
+  {
+    "article_id": "KB-054",
+    "intent": "plan_changes",
+    "legacy_sub_intent": "cancel_plan",
+    "sub_intents": [
+      "cancel_service",
+      "competitor_switch"
+    ],
+    "title": "Keep a number while leaving",
+    "symptoms": [
+      "Wants to cancel and keep mobile number"
+    ],
+    "troubleshooting_steps": [
+      "Ask the receiving provider about number transfer requirements.",
+      "Confirm transfer steps before requesting cancellation."
+    ],
+    "escalation_conditions": [
+      "Escalate if the issue persists after the steps above or requires account-level access."
+    ],
+    "limitations": [
+      "Synthetic guidance. Availability, charges and account status require operator confirmation."
+    ],
+    "source": "team_kb"
+  },
+  {
+    "article_id": "KB-055",
+    "intent": "plan_changes",
+    "legacy_sub_intent": "cancel_plan",
+    "sub_intents": [
+      "cancel_service",
+      "competitor_switch"
+    ],
+    "title": "Cancel an add-on subscription",
+    "symptoms": [
+      "Wants to remove recurring add-on"
+    ],
+    "troubleshooting_steps": [
+      "Check active add-ons in the portal.",
+      "Confirm when removal takes effect and whether this period is billed."
+    ],
+    "escalation_conditions": [
+      "Escalate if the issue persists after the steps above or requires account-level access."
+    ],
+    "limitations": [
+      "Synthetic guidance. Availability, charges and account status require operator confirmation."
+    ],
+    "source": "team_kb"
+  },
+  {
+    "article_id": "KB-056",
+    "intent": "plan_changes",
+    "legacy_sub_intent": "cancel_plan",
+    "sub_intents": [
+      "cancel_service",
+      "competitor_switch"
+    ],
+    "title": "Cancel one line on a group account",
+    "symptoms": [
+      "Wants to disconnect a secondary line from a shared plan"
+    ],
+    "troubleshooting_steps": [
+      "Identify the specific line in the portal.",
+      "Ask support to explain the effect on shared plan features."
+    ],
+    "escalation_conditions": [
+      "Escalate if the issue persists after the steps above or requires account-level access."
+    ],
+    "limitations": [
+      "Synthetic guidance. Availability, charges and account status require operator confirmation."
+    ],
+    "source": "team_kb"
+  },
+  {
+    "article_id": "KB-057",
+    "intent": "technical_support",
+    "legacy_sub_intent": "device_configuration",
+    "sub_intents": [
+      "device_settings",
+      "voicemail_setup"
+    ],
+    "title": "Mobile APN settings",
+    "symptoms": [
+      "Needs APN after device change or network reset"
+    ],
+    "troubleshooting_steps": [
+      "Find supported APN values in the operator's instructions.",
+      "Compare the handset APN settings with those values."
+    ],
+    "escalation_conditions": [
+      "Escalate if the issue persists after the steps above or requires account-level access."
+    ],
+    "limitations": [
+      "Synthetic guidance. Availability, charges and account status require operator confirmation."
+    ],
+    "source": "team_kb"
+  },
+  {
+    "article_id": "KB-058",
+    "intent": "technical_support",
+    "legacy_sub_intent": "device_configuration",
+    "sub_intents": [
+      "device_settings",
+      "voicemail_setup"
+    ],
+    "title": "Wi-Fi calling configuration",
+    "symptoms": [
+      "Needs to configure Wi-Fi calling"
+    ],
+    "troubleshooting_steps": [
+      "Check handset and line compatibility in official guidance.",
+      "Enable Wi-Fi calling only if supported."
+    ],
+    "escalation_conditions": [
+      "Escalate if the issue persists after the steps above or requires account-level access."
+    ],
+    "limitations": [
+      "Synthetic guidance. Availability, charges and account status require operator confirmation."
+    ],
+    "source": "team_kb"
+  },
+  {
+    "article_id": "KB-059",
+    "intent": "technical_support",
+    "legacy_sub_intent": "device_configuration",
+    "sub_intents": [
+      "device_settings",
+      "voicemail_setup"
+    ],
+    "title": "Network mode setup",
+    "symptoms": [
+      "Configure preferred network type or carrier selection"
+    ],
+    "troubleshooting_steps": [
+      "Check the handset's supported network modes.",
+      "Use the recommended automatic settings when available."
+    ],
+    "escalation_conditions": [
+      "Escalate if the issue persists after the steps above or requires account-level access."
+    ],
+    "limitations": [
+      "Synthetic guidance. Availability, charges and account status require operator confirmation."
+    ],
+    "source": "team_kb"
+  },
+  {
+    "article_id": "KB-060",
+    "intent": "technical_support",
+    "legacy_sub_intent": "device_configuration",
+    "sub_intents": [
+      "device_settings",
+      "voicemail_setup"
+    ],
+    "title": "Voicemail settings",
+    "symptoms": [
+      "Needs to set up or troubleshoot voicemail"
+    ],
+    "troubleshooting_steps": [
+      "Use the official operator guide for your device and line type.",
+      "Ask support to confirm voicemail is provisioned if setup fails."
+    ],
+    "escalation_conditions": [
+      "Escalate if the issue persists after the steps above or requires account-level access."
+    ],
+    "limitations": [
+      "Synthetic guidance. Availability, charges and account status require operator confirmation."
+    ],
+    "source": "team_kb"
+  },
+  {
+    "article_id": "KB-101",
+    "intent": "billing",
+    "legacy_sub_intent": "balance_check",
+    "sub_intents": [
+      "balance_check"
+    ],
+    "title": "Check remaining balance and data",
+    "symptoms": [
+      "Wants to know how much data or money is left",
+      "asks about current balance"
+    ],
+    "troubleshooting_steps": [
+      "Open the account portal to see the current balance and remaining allowance.",
+      "If the portal fails, ask support to read the balance from the billing system.",
+      "Confirm the billing cycle end date so the customer knows when the allowance resets."
+    ],
+    "escalation_conditions": [
+      "Portal shows a different balance than the customer expects"
+    ],
+    "limitations": [
+      "Synthetic guidance. Availability, charges and account status require operator confirmation."
+    ],
+    "source": "authored"
+  },
+  {
+    "article_id": "KB-102",
+    "intent": "billing",
+    "legacy_sub_intent": "bill_explanation",
+    "sub_intents": [
+      "bill_explanation"
+    ],
+    "title": "Explain charges on the current bill",
+    "symptoms": [
+      "Asks what a line on the bill means",
+      "wants a breakdown of charges"
+    ],
+    "troubleshooting_steps": [
+      "Open the itemized bill and locate the charge the customer asks about.",
+      "Explain the charge type: monthly fee, usage, add-on, or one-time fee.",
+      "Point the customer to the same item in the portal so they can see it themselves."
+    ],
+    "escalation_conditions": [
+      "Charge type is unclear or the amount does not match any known fee"
+    ],
+    "limitations": [
+      "Synthetic guidance. Availability, charges and account status require operator confirmation."
+    ],
+    "source": "authored"
+  },
+  {
+    "article_id": "KB-103",
+    "intent": "billing",
+    "legacy_sub_intent": "rollover",
+    "sub_intents": [
+      "rollover"
+    ],
+    "title": "Unused data rollover",
+    "symptoms": [
+      "Wants unused data carried to next month",
+      "asks how rollover works"
+    ],
+    "troubleshooting_steps": [
+      "Check whether the plan includes rollover and its validity period.",
+      "Explain whether unused data expires at the end of the cycle.",
+      "If rollover is included, confirm the amount carried and the expiry date."
+    ],
+    "escalation_conditions": [
+      "Rollover was promised but not applied"
+    ],
+    "limitations": [
+      "Synthetic guidance. Availability, charges and account status require operator confirmation."
+    ],
+    "source": "authored"
+  },
+  {
+    "article_id": "KB-104",
+    "intent": "technical_support",
+    "legacy_sub_intent": "app_error",
+    "sub_intents": [
+      "app_error"
+    ],
+    "title": "Operator app fails or crashes",
+    "symptoms": [
+      "App closes on start",
+      "error message in the app"
+    ],
+    "troubleshooting_steps": [
+      "Check the app store for an update and install it.",
+      "Clear the app cache, then sign in again.",
+      "Test the same action in the web portal to separate app and account problems."
+    ],
+    "escalation_conditions": [
+      "The app fails the same way after reinstall"
+    ],
+    "limitations": [
+      "Synthetic guidance. Availability, charges and account status require operator confirmation."
+    ],
+    "source": "authored"
+  },
+  {
+    "article_id": "KB-105",
+    "intent": "technical_support",
+    "legacy_sub_intent": "general_troubleshoot",
+    "sub_intents": [
+      "general_troubleshoot"
+    ],
+    "title": "General device troubleshooting",
+    "symptoms": [
+      "Problem is unclear or covers several areas"
+    ],
+    "troubleshooting_steps": [
+      "Restart the device and retest the affected service.",
+      "Check for a software update and install it.",
+      "Reset network settings if the problem concerns connectivity."
+    ],
+    "escalation_conditions": [
+      "Nothing changes after restart, update, and network reset"
+    ],
+    "limitations": [
+      "Synthetic guidance. Availability, charges and account status require operator confirmation."
+    ],
+    "source": "authored"
+  },
+  {
+    "article_id": "KB-106",
+    "intent": "device_issue",
+    "legacy_sub_intent": "accessory",
+    "sub_intents": [
+      "accessory"
+    ],
+    "title": "Accessory does not work",
+    "symptoms": [
+      "Charger, cable, or case fails",
+      "accessory bought from the operator"
+    ],
+    "troubleshooting_steps": [
+      "Confirm the accessory model matches the device.",
+      "Test the accessory with another compatible device.",
+      "Check the purchase date and whether it is inside the return window."
+    ],
+    "escalation_conditions": [
+      "The accessory is defective and inside the return window"
+    ],
+    "limitations": [
+      "Synthetic guidance. Availability, charges and account status require operator confirmation."
+    ],
+    "source": "authored"
+  },
+  {
+    "article_id": "KB-107",
+    "intent": "device_issue",
+    "legacy_sub_intent": "new_device",
+    "sub_intents": [
+      "new_device"
+    ],
+    "title": "New device setup",
+    "symptoms": [
+      "Just bought a device",
+      "needs help activating it"
+    ],
+    "troubleshooting_steps": [
+      "Insert the SIM or download the eSIM profile.",
+      "Power on and follow the setup wizard, signing in with the account.",
+      "Confirm the device registers on the network and can make a test call."
+    ],
+    "escalation_conditions": [
+      "The device does not register after setup"
+    ],
+    "limitations": [
+      "Synthetic guidance. Availability, charges and account status require operator confirmation."
+    ],
+    "source": "authored"
+  },
+  {
+    "article_id": "KB-108",
+    "intent": "device_issue",
+    "legacy_sub_intent": "hardware_fault",
+    "sub_intents": [
+      "hardware_fault"
+    ],
+    "title": "Device hardware fault",
+    "symptoms": [
+      "Screen cracked",
+      "device does not charge",
+      "speaker or microphone fails"
+    ],
+    "troubleshooting_steps": [
+      "Confirm the fault with a short diagnostic: display, charging, audio.",
+      "Check whether the device is under warranty or a protection plan.",
+      "Explain repair or replacement options and the expected turnaround."
+    ],
+    "escalation_conditions": [
+      "The device needs diagnosis in a service center"
+    ],
+    "limitations": [
+      "Synthetic guidance. Availability, charges and account status require operator confirmation."
+    ],
+    "source": "authored"
+  },
+  {
+    "article_id": "KB-109",
+    "intent": "device_issue",
+    "legacy_sub_intent": "repair",
+    "sub_intents": [
+      "repair"
+    ],
+    "title": "Repair status and turnaround",
+    "symptoms": [
+      "Device is already in repair",
+      "asks when it will be ready"
+    ],
+    "troubleshooting_steps": [
+      "Look up the repair order by the ticket number.",
+      "Report the current stage and the expected completion date.",
+      "Explain what happens if the repair cannot be completed."
+    ],
+    "escalation_conditions": [
+      "The repair is delayed past the promised date"
+    ],
+    "limitations": [
+      "Synthetic guidance. Availability, charges and account status require operator confirmation."
+    ],
+    "source": "authored"
+  },
+  {
+    "article_id": "KB-110",
+    "intent": "iot_devices",
+    "legacy_sub_intent": "iot_connectivity",
+    "sub_intents": [
+      "iot_connectivity"
+    ],
+    "title": "IoT device loses connection",
+    "symptoms": [
+      "Sensor or tracker goes offline",
+      "devices drop from the network"
+    ],
+    "troubleshooting_steps": [
+      "Check that the SIM in the device is active and has data.",
+      "Restart the device and confirm it reconnects to the platform.",
+      "Check signal strength at the installation point."
+    ],
+    "escalation_conditions": [
+      "Several devices drop at the same location"
+    ],
+    "limitations": [
+      "Synthetic guidance. Availability, charges and account status require operator confirmation."
+    ],
+    "source": "authored"
+  },
+  {
+    "article_id": "KB-111",
+    "intent": "iot_devices",
+    "legacy_sub_intent": "iot_setup",
+    "sub_intents": [
+      "iot_setup"
+    ],
+    "title": "Adding an IoT device to the platform",
+    "symptoms": [
+      "New sensor needs onboarding",
+      "device is not visible in the platform"
+    ],
+    "troubleshooting_steps": [
+      "Confirm the device is provisioned on the account.",
+      "Follow the onboarding steps in the platform console.",
+      "Verify the device appears and reports its first telemetry."
+    ],
+    "escalation_conditions": [
+      "Provisioning fails or the device stays invisible"
+    ],
+    "limitations": [
+      "Synthetic guidance. Availability, charges and account status require operator confirmation."
+    ],
+    "source": "authored"
+  },
+  {
+    "article_id": "KB-112",
+    "intent": "iot_devices",
+    "legacy_sub_intent": "iot_tracking",
+    "sub_intents": [
+      "iot_tracking"
+    ],
+    "title": "Fleet or asset tracking issues",
+    "symptoms": [
+      "Tracker shows wrong location",
+      "no location updates"
+    ],
+    "troubleshooting_steps": [
+      "Check the last reported position and timestamp.",
+      "Confirm the device has power and data connectivity.",
+      "Compare with the expected route or asset location."
+    ],
+    "escalation_conditions": [
+      "Tracking is lost for a device that should be online"
+    ],
+    "limitations": [
+      "Synthetic guidance. Availability, charges and account status require operator confirmation."
+    ],
+    "source": "authored"
+  },
+  {
+    "article_id": "KB-113",
+    "intent": "security_fraud",
+    "legacy_sub_intent": "account_hacked",
+    "sub_intents": [
+      "account_hacked"
+    ],
+    "title": "Account compromised",
+    "symptoms": [
+      "Someone accessed the account",
+      "password changed without consent"
+    ],
+    "troubleshooting_steps": [
+      "Suspend the account session and force a password reset.",
+      "Review recent orders, plan changes, and usage for unauthorized activity.",
+      "Advise the customer on two-factor authentication and secure recovery."
+    ],
+    "escalation_conditions": [
+      "Unauthorized changes or orders are confirmed"
+    ],
+    "limitations": [
+      "Synthetic guidance. Availability, charges and account status require operator confirmation."
+    ],
+    "source": "authored"
+  },
+  {
+    "article_id": "KB-114",
+    "intent": "security_fraud",
+    "legacy_sub_intent": "unauthorized_charge",
+    "sub_intents": [
+      "unauthorized_charge"
+    ],
+    "title": "Charge the customer did not make",
+    "symptoms": [
+      "Unknown charge on the bill",
+      "add-on the customer never ordered"
+    ],
+    "troubleshooting_steps": [
+      "Confirm the customer did not authorize the charge.",
+      "Block the add-on or service and record a dispute.",
+      "Explain the refund timeline and what evidence is needed."
+    ],
+    "escalation_conditions": [
+      "The charge is confirmed unauthorized"
+    ],
+    "limitations": [
+      "Synthetic guidance. Availability, charges and account status require operator confirmation."
+    ],
+    "source": "authored"
+  },
+  {
+    "article_id": "KB-115",
+    "intent": "security_fraud",
+    "legacy_sub_intent": "phishing",
+    "sub_intents": [
+      "phishing"
+    ],
+    "title": "Suspicious message or call",
+    "symptoms": [
+      "Received a text or email asking for data",
+      "caller asked for a PIN"
+    ],
+    "troubleshooting_steps": [
+      "Confirm that the operator never asks for a PIN or password by message.",
+      "Ask the customer to forward the message for analysis and delete it.",
+      "Check the account for changes made after the message arrived."
+    ],
+    "escalation_conditions": [
+      "The customer already shared credentials"
+    ],
+    "limitations": [
+      "Synthetic guidance. Availability, charges and account status require operator confirmation."
+    ],
+    "source": "authored"
+  },
+  {
+    "article_id": "KB-116",
+    "intent": "security_fraud",
+    "legacy_sub_intent": "spam_calls",
+    "sub_intents": [
+      "spam_calls"
+    ],
+    "title": "Unwanted spam calls",
+    "symptoms": [
+      "Repeated calls from unknown numbers",
+      "silent or recorded calls"
+    ],
+    "troubleshooting_steps": [
+      "Enable the operator's spam filter or caller protection option.",
+      "Add the numbers to the block list.",
+      "Report the numbers so they can be added to the network block list."
+    ],
+    "escalation_conditions": [
+      "Calls continue after blocking and filtering"
+    ],
+    "limitations": [
+      "Synthetic guidance. Availability, charges and account status require operator confirmation."
+    ],
+    "source": "authored"
+  },
+  {
+    "article_id": "KB-117",
+    "intent": "security_fraud",
+    "legacy_sub_intent": "security_concern",
+    "sub_intents": [
+      "security_concern"
+    ],
+    "title": "Security question without an incident",
+    "symptoms": [
+      "Asks how to stay protected",
+      "worried after reading about breaches"
+    ],
+    "troubleshooting_steps": [
+      "Explain the protections included: encryption, account alerts, two-factor authentication.",
+      "Show where to enable account alerts and login notifications.",
+      "Recommend a strong unique password and a recovery method."
+    ],
+    "escalation_conditions": [
+      "Escalate if the steps do not resolve the issue."
+    ],
+    "limitations": [
+      "Synthetic guidance. Availability, charges and account status require operator confirmation."
+    ],
+    "source": "authored"
+  },
+  {
+    "article_id": "KB-118",
+    "intent": "insurance_warranty",
+    "legacy_sub_intent": "coverage_question",
+    "sub_intents": [
+      "coverage_question"
+    ],
+    "title": "What the protection plan covers",
+    "symptoms": [
+      "Asks whether damage is covered",
+      "wants the plan terms"
+    ],
+    "troubleshooting_steps": [
+      "Open the protection plan terms for the device.",
+      "Explain what is covered: accidental damage, liquid damage, theft, or none.",
+      "State the deductible and the claim window before the customer decides."
+    ],
+    "escalation_conditions": [
+      "Escalate if the steps do not resolve the issue."
+    ],
+    "limitations": [
+      "Synthetic guidance. Availability, charges and account status require operator confirmation."
+    ],
+    "source": "authored"
+  },
+  {
+    "article_id": "KB-119",
+    "intent": "insurance_warranty",
+    "legacy_sub_intent": "claim",
+    "sub_intents": [
+      "claim"
+    ],
+    "title": "Filing a protection claim",
+    "symptoms": [
+      "Device is damaged, lost, or stolen",
+      "wants to start a claim"
+    ],
+    "troubleshooting_steps": [
+      "Confirm the event happened and the device is on the plan.",
+      "Open the claim and collect the required evidence.",
+      "Give the claim number and the expected decision date."
+    ],
+    "escalation_conditions": [
+      "The event is outside the covered list"
+    ],
+    "limitations": [
+      "Synthetic guidance. Availability, charges and account status require operator confirmation."
+    ],
+    "source": "authored"
+  },
+  {
+    "article_id": "KB-120",
+    "intent": "business_enterprise",
+    "legacy_sub_intent": "integration_api",
+    "sub_intents": [
+      "integration_api"
+    ],
+    "title": "Corporate integration or API",
+    "symptoms": [
+      "Needs CRM or MDM integration",
+      "API does not authenticate"
+    ],
+    "troubleshooting_steps": [
+      "Confirm the corporate account and the integration type.",
+      "Check API credentials and whether the endpoint is provisioned.",
+      "Escalate to the enterprise team with the integration details."
+    ],
+    "escalation_conditions": [
+      "The integration requires corporate engineering"
+    ],
+    "limitations": [
+      "Synthetic guidance. Availability, charges and account status require operator confirmation."
+    ],
+    "source": "authored"
+  },
+  {
+    "article_id": "KB-121",
+    "intent": "business_enterprise",
+    "legacy_sub_intent": "team_plan",
+    "sub_intents": [
+      "team_plan"
+    ],
+    "title": "Corporate plan or additional lines",
+    "symptoms": [
+      "Wants more lines for employees",
+      "asks about a business tariff"
+    ],
+    "troubleshooting_steps": [
+      "Confirm the company account and the number of lines needed.",
+      "Explain the available business tariffs and their terms.",
+      "Hand over to the corporate manager for pricing and contract."
+    ],
+    "escalation_conditions": [
+      "The request needs a contract or a corporate quote"
+    ],
+    "limitations": [
+      "Synthetic guidance. Availability, charges and account status require operator confirmation."
+    ],
+    "source": "authored"
+  },
+  {
+    "article_id": "KB-122",
+    "intent": "general_inquiry",
+    "legacy_sub_intent": "off_topic",
+    "sub_intents": [
+      "off_topic"
+    ],
+    "title": "Greeting or general question",
+    "symptoms": [
+      "Says hello or thanks",
+      "asks a question unrelated to the account"
+    ],
+    "troubleshooting_steps": [
+      "Greet the customer and ask what they need help with.",
+      "If the question is outside the operator's scope, say so politely.",
+      "Offer the relevant self-service page if one exists."
+    ],
+    "escalation_conditions": [
+      "Escalate if the steps do not resolve the issue."
+    ],
+    "limitations": [
+      "Synthetic guidance. Availability, charges and account status require operator confirmation."
+    ],
+    "source": "authored"
+  }
+]

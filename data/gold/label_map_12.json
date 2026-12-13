@@ -1,0 +1,107 @@
+{
+  "version": "v4-two-level",
+  "intents": [
+    "network_issue",
+    "billing",
+    "account_sim",
+    "roaming",
+    "plan_changes",
+    "technical_support",
+    "device_issue",
+    "iot_devices",
+    "security_fraud",
+    "insurance_warranty",
+    "business_enterprise",
+    "general_inquiry"
+  ],
+  "sub_intents": {
+    "network_issue": [
+      "slow_data",
+      "dropped_calls",
+      "hotspot",
+      "no_data",
+      "poor_reception",
+      "no_service",
+      "throttling",
+      "other"
+    ],
+    "billing": [
+      "unexpected_charge",
+      "refund_request",
+      "balance_check",
+      "payment_help",
+      "bill_explanation",
+      "credits",
+      "wrong_amount",
+      "other"
+    ],
+    "account_sim": [
+      "password_reset",
+      "sim_activation",
+      "sim_replacement",
+      "identity_verify",
+      "account_locked",
+      "other"
+    ],
+    "roaming": [
+      "travel_pass",
+      "roaming_charges",
+      "roaming_coverage",
+      "roaming_enable"
+    ],
+    "plan_changes": [
+      "upgrade_plan",
+      "cancel_service",
+      "add_feature",
+      "competitor_switch",
+      "rollover",
+      "downgrade_plan",
+      "other"
+    ],
+    "technical_support": [
+      "app_error",
+      "device_settings",
+      "general_troubleshoot",
+      "other"
+    ],
+    "device_issue": [
+      "accessory",
+      "new_device",
+      "hardware_fault",
+      "repair",
+      "voicemail_setup",
+      "other"
+    ],
+    "iot_devices": [
+      "iot_connectivity",
+      "iot_setup",
+      "iot_tracking",
+      "other"
+    ],
+    "security_fraud": [
+      "account_hacked",
+      "unauthorized_charge",
+      "phishing",
+      "spam_calls",
+      "security_concern",
+      "other"
+    ],
+    "insurance_warranty": [
+      "coverage_question",
+      "claim",
+      "other"
+    ],
+    "business_enterprise": [
+      "integration_api",
+      "team_plan",
+      "other"
+    ],
+    "general_inquiry": [
+      "off_topic",
+      "other"
+    ]
+  },
+  "residual_intent": "general_inquiry",
+  "residual_sub": "other",
+  "min_support": 5
+}

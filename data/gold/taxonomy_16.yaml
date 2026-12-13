@@ -1,0 +1,71 @@
+# Таксономия v2: 16 классов
+
+Единица разметки — **диалог**. Метка ставится на «триггерную» реплику клиента: первое сообщение,
+в котором выражена причина обращения. В пакете `test_gold.csv` это поле `text`, предыдущие реплики — `context`.
+
+Принцип: **intent = чего клиент хочет добиться**, а не какой у него продукт.
+«I'm calling about my Cyber insurance, my phone was hacked» → `security_fraud`, не `insurance_warranty`.
+Продукт из фразы «I'm calling about …» хранится отдельно как признак `product_hint` и как сущность `SERVICE`.
+
+| intent | что входит | sub_intents |
+|---|---|---|
+| `network_quality` | пропавшие звонки, нет сигнала, плохой приём, качество голоса, авария | dropped_calls, no_service, poor_reception, voice_quality, outage |
+| `data_connectivity` | медленный или отсутствующий интернет, APN, hotspot, throttling | slow_data, no_data, apn_settings, hotspot, throttling |
+| `billing_dispute` | неожиданное списание, неверная сумма, двойной биллинг, возврат | unexpected_charge, wrong_amount, double_charge, refund_request |
+| `billing_inquiry` | баланс, способы оплаты, объяснение счёта, кредиты | balance_check, payment_help, bill_explanation, credits |
+| `account_access` | верификация, вход, PIN/пароль, блокировка | identity_verify, pin_issue, account_locked, password_reset |
+| `sim_card` | активация, замена, eSIM, PUK | sim_activation, sim_replacement, esim_setup, puk |
+| `roaming` | включение роуминга, роуминг-счета, travel pass, связь за границей | roaming_enable, roaming_charges, travel_pass, roaming_coverage |
+| `plan_change` | апгрейд, даунгрейд, add-on, rollover, семейный тариф | upgrade_plan, downgrade_plan, add_feature, rollover, family_plan |
+| `technical_support` | настройки устройства, обновление ПО, ошибки приложений | device_settings, software_update, app_error, general_troubleshoot |
+| `service_cancellation` | отмена услуги или линии, удержание, переход к конкуренту | cancel_service, cancel_line, retention_offer, competitor_switch |
+| `device_issue` | настройка нового устройства, порт номера, voicemail, поломка, ремонт, аксессуары | new_device, number_port, voicemail_setup, hardware_fault, accessory, repair |
+| `iot_devices` | активация, подключение и сбои датчиков, термостатов, трекеров | iot_activation, iot_connectivity, iot_setup, iot_tracking |
+| `security_fraud` | взлом, несанкционированные списания, фишинг, спам-звонки, SIM-swap | account_hacked, unauthorized_charge, phishing, spam_calls, sim_swap |
+| `insurance_warranty` | страховой случай, claim, ремонт или замена по protection plan | claim, coverage_question, repair_status, replacement |
+| `business_enterprise` | корпоративные линии, интеграция с бизнес-системами, API, биллинг компании | business_lines, integration_api, corporate_billing, team_plan |
+| `general_inquiry` | приветствия, благодарности, off-topic, реплики без признаков проблемы | greeting, acknowledgment, off_topic |
+
+`general_inquiry` — остаточная корзина: и фатические реплики, и случаи, где причина не восстановлена.
+Из macro-F1 исключается, оценивается отдельной строкой.
+
+## Маппинг из разметки коллеги (12 классов)
+
+| её метка | v2 |
+|---|---|
+| network_quality | network_quality |
+| data_connectivity | data_connectivity |
+| billing_dispute | billing_dispute |
+| billing_inquiry | billing_inquiry |
+| account_access | account_access |
+| sim_card | sim_card |
+| roaming | roaming |
+| plan_change | plan_change |
+| technical_support | technical_support |
+| service_cancellation | service_cancellation |
+| device_setup | device_issue |
+| general_inquiry | general_inquiry |
+
+Маппинг взаимно однозначный: её 12 остаются как есть, расширение идёт только за счёт 4 новых классов
+(`iot_devices`, `security_fraud`, `insurance_warranty`, `business_enterprise`) и переименования
+`device_setup` → `device_issue` (настройка + поломка + аксессуары).
+
+## Маппинг из таксономии v1 (15 классов, EDA)
+
+| v1 | v2 |
+|---|---|
+| network_coverage | network_quality |
+| data_connectivity | data_connectivity |
+| billing_payments | billing_inquiry |
+| plan_change | plan_change |
+| sim_account | account_access |
+| roaming_international | roaming |
+| device_hardware | device_issue |
+| insurance_warranty | insurance_warranty |
+| iot_devices | iot_devices |
+| security_fraud | security_fraud |
+| cancellation_retention | service_cancellation |
+| business_enterprise | business_enterprise |
+| voicemail_messaging | device_issue |
+| technical_support | technical_support |
+| other_unknown | general_inquiry |

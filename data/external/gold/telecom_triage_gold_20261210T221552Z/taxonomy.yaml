@@ -1,0 +1,39 @@
+intents:
+  network_quality:
+    description: Dropped calls, poor reception, voice quality
+    sub_intents: [dropped_calls, poor_reception, voice_quality]
+  data_connectivity:
+    description: Mobile data slow, offline, APN issues
+    sub_intents: [slow_data, no_data, apn_settings]
+  billing_dispute:
+    description: Unexpected charges, wrong amount, double billing
+    sub_intents: [unexpected_charge, wrong_amount, refund_request]
+  billing_inquiry:
+    description: Balance, payment methods, bill explanation
+    sub_intents: [balance_check, payment_help, bill_explanation]
+  account_access:
+    description: Verification, login, PIN, identity
+    sub_intents: [identity_verify, pin_issue, account_locked]
+  sim_card:
+    description: SIM/eSIM activation, replacement, PUK
+    sub_intents: [sim_activation, sim_replacement, esim_setup]
+  roaming:
+    description: International roaming, travel plans
+    sub_intents: [roaming_enable, roaming_charges, travel_pass]
+  plan_change:
+    description: Upgrade, downgrade, add/remove features
+    sub_intents: [upgrade_plan, downgrade_plan, add_feature]
+  technical_support:
+    description: Device settings, software update, troubleshooting
+    sub_intents: [device_settings, software_update, general_troubleshoot]
+  service_cancellation:
+    description: Cancel mobile service or line
+    sub_intents: [cancel_service, cancel_line, retention_offer]
+  device_setup:
+    description: New phone setup, transfer number, voicemail
+    sub_intents: [new_device, number_port, voicemail_setup]
+  general_inquiry:
+    description: Greetings, thanks, off-topic or phatic utterances
+    sub_intents: [greeting, acknowledgment, off_topic]
+sentiment_labels: [negative, neutral, positive]
+urgency_labels: [low, medium, high]

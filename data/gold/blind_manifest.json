@@ -1,0 +1,32 @@
+{
+  "demo_rows": 96,
+  "blind_rows": 204,
+  "blind_per_intent": {
+    "technical_support": 27,
+    "roaming": 25,
+    "network_quality": 25,
+    "plan_change": 24,
+    "service_cancellation": 20,
+    "billing_dispute": 19,
+    "data_connectivity": 16,
+    "account_access": 15,
+    "billing_inquiry": 13,
+    "sim_card": 9,
+    "device_setup": 7,
+    "general_inquiry": 4
+  },
+  "demo_per_intent": {
+    "plan_change": 8,
+    "account_access": 8,
+    "billing_dispute": 8,
+    "service_cancellation": 8,
+    "technical_support": 8,
+    "data_connectivity": 8,
+    "general_inquiry": 8,
+    "billing_inquiry": 8,
+    "roaming": 8,
+    "device_setup": 8,
+    "network_quality": 8,
+    "sim_card": 8
+  }
+}

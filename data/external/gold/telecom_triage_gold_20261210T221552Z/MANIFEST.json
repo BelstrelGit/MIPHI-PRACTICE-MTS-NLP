@@ -1,0 +1,43 @@
+{
+  "project": "avo_mts_hkaton",
+  "task": "telecom_support_ticket_triage",
+  "label_source": "gold_human",
+  "created_utc": "20261210T221552Z",
+  "annotator": "avo",
+  "n_rows": 300,
+  "n_retrieval": 0,
+  "target_n": 300,
+  "test_gold_sha256": "990ea760c24edb68e4c0b06269988b8ac339b35d573c2655099abf416687e04d",
+  "columns": [
+    "msg_id",
+    "text",
+    "context",
+    "text_sha256",
+    "intent",
+    "sub_intent",
+    "sentiment",
+    "urgency",
+    "entities",
+    "annotator",
+    "label_source"
+  ],
+  "intent_counts": {
+    "technical_support": 35,
+    "roaming": 33,
+    "network_quality": 33,
+    "plan_change": 32,
+    "service_cancellation": 28,
+    "billing_dispute": 27,
+    "data_connectivity": 24,
+    "account_access": 23,
+    "billing_inquiry": 21,
+    "sim_card": 17,
+    "device_setup": 15,
+    "general_inquiry": 12
+  },
+  "how_to_use_in_another_repo": [
+    "Скопируйте test_gold.csv в data/gold/test_gold.csv целевого проекта.",
+    "Не переименовывайте msg_id и не правьте text_sha256.",
+    "Для оценки в этом репозитории также нужны retrieval_gold.jsonl и generation_gold.jsonl."
+  ]
+}
