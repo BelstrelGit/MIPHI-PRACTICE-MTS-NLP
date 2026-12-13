@@ -120,18 +120,37 @@ class TicketTriage:
             self._load_generator(generator_name)
 
     def _load_generator(self, name: str) -> None:
+        """Пробует 4-бит, затем fp16, затем модель поменьше — что первым влезет."""
         from transformers import AutoModelForCausalLM, AutoTokenizer
 
         self.generator_tokenizer = AutoTokenizer.from_pretrained(name)
-        kwargs = {"device_map": "auto", "torch_dtype": torch.float16}
+        attempts = []
         try:
             from transformers import BitsAndBytesConfig
-            kwargs["quantization_config"] = BitsAndBytesConfig(
-                load_in_4bit=True, bnb_4bit_compute_dtype=torch.float16,
-                bnb_4bit_quant_type="nf4", bnb_4bit_use_double_quant=True)
-        except Exception:
-            pass
-        self.generator = AutoModelForCausalLM.from_pretrained(name, **kwargs)
+            attempts.append(("4-bit " + name, {
+                "device_map": "auto", "torch_dtype": torch.float16,
+                "quantization_config": BitsAndBytesConfig(
+                    load_in_4bit=True, bnb_4bit_compute_dtype=torch.float16,
+                    bnb_4bit_quant_type="nf4", bnb_4bit_use_double_quant=True)}))
+        except Exception as error:
+            print(f"4-бит недоступен ({type(error).__name__}), пробую fp16")
+        attempts.append(("fp16 " + name, {"device_map": "auto", "torch_dtype": torch.float16}))
+        attempts.append(("fp16 Qwen2.5-1.5B", {
+            "device_map": "auto", "torch_dtype": torch.float16,
+            "pretrained_model_name_or_path": "Qwen/Qwen2.5-1.5B-Instruct"}))
+
+        for label, kwargs in attempts:
+            kwargs = dict(kwargs)
+            model_name = kwargs.pop("pretrained_model_name_or_path", name)
+            try:
+                self.generator = AutoModelForCausalLM.from_pretrained(model_name, **kwargs)
+                print(f"генератор загружен: {label}")
+                if model_name != name:
+                    self.generator_tokenizer = AutoTokenizer.from_pretrained(model_name)
+                return
+            except Exception as error:
+                print(f"не удалось загрузить {label}: {type(error).__name__}: {str(error)[:160]}")
+        raise RuntimeError("не удалось загрузить ни один генератор; используйте use_generator=False")
 
     def _classify(self, texts: list[str], model, batch_size: int = 32) -> list[str]:
         labels = []
