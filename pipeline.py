@@ -79,7 +79,7 @@ class TicketTriage:
     """Загружает чекпоинты и прогоняет полный путь от сообщения до черновика."""
 
     def __init__(self, models_dir: str | Path, articles_path: str | Path, device: str | None = None,
-                 generator_name: str = "Qwen/Qwen2.5-3B-Instruct", encoder_name: str = "BAAI/bge-small-en-v1.5",
+                 generator_name: str = "Qwen/Qwen2.5-3B-Instruct",
                  reranker_name: str = "BAAI/bge-reranker-base", use_generator: bool = True,
                  use_reranker: bool = True, max_new_tokens: int = 220):
         from transformers import AutoModelForSequenceClassification, AutoTokenizer
@@ -107,11 +107,8 @@ class TicketTriage:
         self.sub_bundle = joblib.load(self.models_dir / "sub_intent.joblib")
         self.urgency_bundle = joblib.load(self.models_dir / "urgency.joblib")
 
-        from sentence_transformers import CrossEncoder, SentenceTransformer
+        from sentence_transformers import CrossEncoder
 
-        self.encoder = SentenceTransformer(encoder_name, device=str(self.device))
-        self.article_embeddings = self.encoder.encode(
-            [article["document"] for article in self.articles], normalize_embeddings=True)
         self.reranker = CrossEncoder(reranker_name, device=str(self.device)) if use_reranker else None
 
         self.generator = None
@@ -163,25 +160,23 @@ class TicketTriage:
         return labels
 
     def candidates(self, text: str, sub_intent: str, k: int = 3) -> list[dict]:
-        vector = self.encoder.encode([QUERY_INSTRUCTION + text], normalize_embeddings=True)[0]
-        dense = self.article_embeddings @ vector
-        scores = {article["article_id"]: float(score) for article, score in zip(self.articles, dense)}
-        pool = list(self.sub_to_articles.get(sub_intent, []))
-        if len(pool) < k:
-            for article_id in sorted(scores, key=lambda name: -scores[name]):
-                if article_id not in pool:
-                    pool.append(article_id)
-                if len(pool) >= 10:
-                    break
+        """Статьи предсказанного подтипа, отсортированные cross-encoder.
 
-        if self.reranker is not None:
-            pairs = [(text, self.by_id[article_id]["document"]) for article_id in pool]
-            relevance = self.reranker.predict(pairs, batch_size=16) if pairs else []
-            pool = [article_id for _, article_id in
-                    sorted(zip(relevance, pool), key=lambda item: -item[0])]
-
+        Никакого добора из других топиков: если подтип предсказан неверно,
+        лучше отказать, чем отвечать по чужой статье.
+        """
+        pool = list(dict.fromkeys(self.sub_to_articles.get(sub_intent, [])))
+        if not pool:
+            return []
+        if self.reranker is not None and len(pool) > 1:
+            scores = self.reranker.predict([(text, self.by_id[article_id]["document"]) for article_id in pool],
+                                           batch_size=16)
+            pool = [article_id for _, article_id in sorted(zip(scores, pool), key=lambda item: -item[0])]
+            relevance = dict(zip(pool, sorted(scores, reverse=True)))
+        else:
+            relevance = {article_id: 0.0 for article_id in pool}
         return [{"article_id": article_id, "title": self.by_id[article_id]["title"],
-                 "similarity": round(scores[article_id], 3)} for article_id in pool[:max(k, 3)]]
+                 "score": round(float(relevance.get(article_id, 0.0)), 3)} for article_id in pool[:max(k, 3)]]
 
     def _ask(self, text: str, candidates: list[dict]) -> dict:
         blocks = []
@@ -234,7 +229,9 @@ class TicketTriage:
 
         result = TriageResult(text=text, intent=intent, sub_intent=sub_intent, sentiment=sentiment,
                               urgency=urgency, high_urgency=high, entities=entities, articles=candidates)
-        if self.use_generator and candidates:
+        if not candidates:
+            result.reason = "нет статьи для предсказанного подтипа"
+        elif self.use_generator:
             answer = self._ask(text, candidates)
             result.chosen_article = answer["article_id"]
             result.answerable = answer["answerable"]

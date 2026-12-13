@@ -48,7 +48,7 @@ def render(result) -> None:
         st.subheader("Статьи базы знаний")
         for index, article in enumerate(result.articles):
             marker = " ← выбрана" if article["article_id"] == result.chosen_article else ""
-            st.write(f"{index + 1}. {article['title']} · сходство {article['similarity']}{marker}")
+            st.write(f"{index + 1}. {article['title']} · сходство {article['score']}{marker}")
 
         st.subheader("Черновик ответа")
         if result.answerable and result.draft:
