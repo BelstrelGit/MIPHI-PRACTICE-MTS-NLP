@@ -17,6 +17,10 @@ import torch
 import ner_rules
 
 QUERY_INSTRUCTION = "Represent this sentence for searching relevant passages: "
+OUT_OF_SCOPE = ("netflix", "spotify", "youtube", "youtube premium", "amazon prime", "prime video",
+               "disney+", "hbo", "apple music", "apple tv", "steam", "twitch", "chatgpt",
+               "telegram premium", "tinder", "dropbox", "icloud")
+
 MAX_CANDIDATES = 5
 SYSTEM_PROMPT = (
     "You are a telecom support assistant. You receive a customer message and knowledge base articles "
@@ -257,11 +261,14 @@ class TicketTriage:
 
         entities = [{"text": text[start:end], "type": tag}
                     for start, end, tag in ner_rules.extract_all(text)]
-        candidates = self.candidates(text, sub_intent)
+        blocked = next((name for name in OUT_OF_SCOPE if name in text.lower()), None)
+        candidates = [] if blocked else self.candidates(text, sub_intent)
 
         result = TriageResult(text=text, intent=intent, sub_intent=sub_intent, sentiment=sentiment,
                               urgency=urgency, high_urgency=high, entities=entities, articles=candidates)
-        if not candidates:
+        if blocked:
+            result.reason = f"{blocked} не продукт оператора"
+        elif not candidates:
             result.reason = "нет статьи для предсказанного подтипа"
         elif self.generator is not None:
             answer = self._ask(text, candidates)
