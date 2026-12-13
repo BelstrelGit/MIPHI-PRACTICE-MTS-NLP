@@ -19,7 +19,8 @@ import ner_rules
 QUERY_INSTRUCTION = "Represent this sentence for searching relevant passages: "
 OUT_OF_SCOPE = ("netflix", "spotify", "youtube", "youtube premium", "amazon prime", "prime video",
                "disney+", "hbo", "apple music", "apple tv", "steam", "twitch", "chatgpt",
-               "telegram premium", "tinder", "dropbox", "icloud")
+               "telegram premium", "tinder", "dropbox", "icloud",
+               "vodafone", "verizon", "at&t", "t-mobile", "orange", "o2 ", "three network", "ee ")
 
 MAX_CANDIDATES = 5
 SYSTEM_PROMPT = (
