@@ -78,5 +78,5 @@
 | `data/gold/taxonomy_16.yaml` | диагностическая схема 16 классов (для EDA) |
 | `data/gold/test_gold_v3.parquet` | тест, приведённый к схеме v3 |
 | `data/gold/adjudication_log.csv` | журнал правок теста |
-| `notebooks/02_dataset_overview.ipynb` | обзор датасета |
-| `notebooks/03_intent_tfidf_bert.ipynb` | baseline и BERT на двух уровнях |
+| `experiments/02_dataset_overview.ipynb` | обзор датасета |
+| `experiments/03_intent_tfidf_bert.ipynb` | baseline и BERT на двух уровнях |
