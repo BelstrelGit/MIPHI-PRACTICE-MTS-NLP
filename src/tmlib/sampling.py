@@ -12,7 +12,7 @@ from .lexicons import INTENT_PRIORITY
 from .text import normalize_for_template
 
 LABELING_DIR = DATA_PROCESSED.parent / "labeling"
-GOLD_PATH = DATA_PROCESSED.parent / "external" / "gold" / "telecom_triage_gold_20261210T221552Z" / "test_gold.csv"
+GOLD_PATH = DATA_PROCESSED.parent / "model" / "test_gold.csv"
 
 
 def _family(values):
@@ -23,7 +23,9 @@ def gold_conversation_ids():
     if not GOLD_PATH.exists():
         return set()
     gold = pd.read_csv(GOLD_PATH)
-    return set(gold.msg_id.str.extract(r"^[A-Z]+:([0-9a-f]{32})_\d+$")[0].dropna())
+    prefixed = set(gold.msg_id.str.extract(r"^[A-Z]+:([0-9a-f]{32})_\d+$")[0].dropna())
+    plain = set(gold.msg_id[gold.msg_id.str.fullmatch(r"[0-9a-f]{32}")])
+    return prefixed | plain
 
 
 def frame(exclude_test=True):

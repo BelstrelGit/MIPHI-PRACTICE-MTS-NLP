@@ -53,7 +53,7 @@
 
 Порядок:
 
-1. Исходный файл `test_gold.csv` не изменяется, sha256 фиксируется в `MANIFEST.json`.
+1. Исходный файл `test_gold.csv` не изменяется — правки живут только в производных файлах.
 2. Собирается `data/gold/test_gold_v3.parquet`: `label_old`, `label_v3`, `changed`, `reason`.
 3. Каждая правка попадает в журнал `data/gold/adjudication_log.csv` с причиной.
 4. Спорные строки (по факту 24 из 300, 8.0%) просматривает автор исходной разметки; до этого они помечены `changed=true, approved=false`.

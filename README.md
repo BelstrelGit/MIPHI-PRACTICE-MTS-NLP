@@ -128,7 +128,6 @@ data/
   model/                     train.csv (3 489), dev.csv (793), test_gold.csv (350)
   kb/                        articles.json (82 статьи), queries_*.csv, pairs_train.csv
   gold/                      таксономия, рубрикатор, NER-gold, журнал правок
-  external/                  ручная разметка gold (300 из 350 строк теста)
 src/tmlib/                   исследовательский код: сборка корпуса, разметка, правила
 docs/                        результаты, архитектура, протокол разметки
 dist/final_data/             один пакет для Kaggle: данные, модули, ноутбуки

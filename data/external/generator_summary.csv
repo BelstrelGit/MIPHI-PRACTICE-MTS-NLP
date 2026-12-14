@@ -1,4 +1,0 @@
-model,queries,answered,coverage,precision,correct,end_to_end,json_valid,seconds_per_query,refused_model
-Qwen2.5-3B-Instruct,150,114,0.76,0.623,73,0.487,0.0,3.95,18
-Qwen3-4B-Instruct-2507,150,111,0.74,0.64,71,0.473,0.0,6.69,21
-Qwen3.5-4B,150,91,0.607,0.692,63,0.42,0.0,6.89,41

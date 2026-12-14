@@ -132,7 +132,7 @@ Urgency — слабейший компонент пайплайна: recall(hig
 
 **Оговорка:** выборка — первые 150 строк теста (подмножество `human_gold`), без 50 строк аудита (`human_audit`), поэтому абсолютные числа выше, чем на полном тесте. Qwen3.5-4B — мультимодальная модель, но на текстовом пути отработала через `AutoModelForCausalLM`.
 
-Данные: `data/external/generator_summary.csv`, ноутбук — `experiments/13_generator_comparison.ipynb`.
+Ноутбук — `experiments/13_generator_comparison.ipynb`; сводка печатается в его последней ячейке.
 
 ## Пункт 4 (продолжение). Второй подтип в пуле
 
