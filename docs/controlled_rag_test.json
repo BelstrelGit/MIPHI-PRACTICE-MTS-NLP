@@ -1,0 +1,68 @@
+{
+  "experiment": "13_team_rag_final_colab",
+  "experimental_commit": "f485f4f419c352de191b905fd1b3df7f6760872a",
+  "upstream_experiment_commit": "1035ba9b5ae53afe61d24f9db4c06ba22554b9ae",
+  "archive_sha256": "46fed0eafead63e14150431385eaa9253737c4c1e565257d4e75d64d1ca75387",
+  "runner_sha256": "e3bb3a0876083c981541aa0142252c0d6c7b4eb05625c17648aa783125a50309",
+  "source_sha256": {
+    "data/kb/articles.json": "b57bb404b0629aef25f60405c9061b2a1affb3fbacb7940fda6c2d1360ee5464",
+    "data/kb/queries_test.csv": "1d93158d87fe7cd4580ec8a3506343d7299751ef99c92ba1e5fe74f0807712fd"
+  },
+  "gpu": "Tesla T4",
+  "precision": "FP16",
+  "transformers": "5.6.1",
+  "n": 350,
+  "eligible": 327,
+  "hit1": 0.5932721712538226,
+  "hit3": 0.599388379204893,
+  "identical_candidates": true,
+  "metrics": {
+    "B0": {
+      "answered": 214,
+      "correct_article": 150,
+      "incorrect_article": 64,
+      "refused": 136,
+      "nonempty_draft": 207,
+      "correct_article_nonempty": 147,
+      "p50_ms": 5282.749854000258,
+      "p95_ms": 7068.549583350068
+    },
+    "V6": {
+      "answered": 183,
+      "correct_article": 134,
+      "incorrect_article": 49,
+      "refused": 167,
+      "nonempty_draft": 183,
+      "correct_article_nonempty": 134,
+      "invalid_output": 1,
+      "p50_ms": 2490.7145604997822,
+      "p95_ms": 3776.7595261501133
+    }
+  },
+  "paired": {
+    "order": [
+      "correct_article",
+      "incorrect_article",
+      "refusal"
+    ],
+    "rows_B0_cols_V6": [
+      [
+        115,
+        1,
+        34
+      ],
+      [
+        0,
+        32,
+        32
+      ],
+      [
+        19,
+        16,
+        101
+      ]
+    ]
+  },
+  "manual_review": "pending",
+  "note": "Correct article is a subtype-based proxy, not semantic draft correctness."
+}
