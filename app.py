@@ -4,6 +4,7 @@
 """
 
 import json
+import os
 from pathlib import Path
 
 import streamlit as st
@@ -12,6 +13,9 @@ from pipeline import TicketTriage
 
 MODELS = Path("checkpoints")
 ARTICLES = Path("data/kb/articles.json")
+GENERATION_MODE = os.environ.get("TELECOM_GENERATION_MODE", "free")
+if GENERATION_MODE not in ("free", "controlled"):
+    raise ValueError("TELECOM_GENERATION_MODE must be free or controlled")
 EXAMPLES = [
     "My mobile data stopped working after I changed my SIM card. I need it for work tomorrow.",
     "I was charged 45 dollars extra this month and nobody can explain what for.",
@@ -25,6 +29,9 @@ EXAMPLES = [
 
 @st.cache_resource(show_spinner="Загружаю модели...")
 def load_pipeline() -> TicketTriage:
+    if GENERATION_MODE == "controlled":
+        from controlled_rag import ControlledTicketTriage
+        return ControlledTicketTriage(models_dir=MODELS, articles_path=ARTICLES)
     return TicketTriage(models_dir=MODELS, articles_path=ARTICLES)
 
 
@@ -69,7 +76,8 @@ def main() -> None:
         st.header("Примеры")
         picked = st.selectbox("Готовые обращения", ["—"] + EXAMPLES)
         st.divider()
-        st.caption("Модели: DistilBERT, LogReg, BGE-small, Qwen2.5-3B. Всё локально.")
+        st.caption("Режим: контролируемая генерация, Qwen3.5-4B" if GENERATION_MODE == "controlled"
+                   else "Режим: исходная свободная генерация")
 
     default = "" if picked == "—" else picked
     text = st.text_area("Сообщение клиента", value=default, height=120,
