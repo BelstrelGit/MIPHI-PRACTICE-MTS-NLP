@@ -32,12 +32,12 @@
 ```
 сообщение клиента
    ├─ intent          DistilBERT                     12 классов
-   ├─ sub-intent      TF-IDF + LogReg                51 подтип
+   ├─ sub-intent      TF-IDF (word + char) + LogReg  51 подтип
    ├─ sentiment       DistilBERT                     3 класса
    ├─ urgency         LogReg + бинарный high         3 класса + флаг
    ├─ сущности        правила                        DEVICE, SERVICE, PLAN, PERIOD, LOCATION, MONEY
    ├─ кандидаты       статьи предсказанного подтипа  1–4 статьи
-   ├─ ранжирование    cross-encoder                  top-3 по релевантности
+   ├─ ранжирование    cross-encoder                  все статьи подтипа по релевантности
    ├─ выбор и отказ   Qwen2.5-3B                     JSON: article_id, answerable, draft
    └─ черновик        Qwen2.5 3B / 1.5B               только по выбранной статье
 ```
