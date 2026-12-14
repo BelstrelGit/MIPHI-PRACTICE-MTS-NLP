@@ -205,7 +205,7 @@ def render(text, spans):
 
 
 PATTERNS = {
-    "period": re.compile(PERIOD_RX),
+    "period": re.compile(PERIOD_RX, re.I),
     "money": re.compile(MONEY_RX),
     "location_span": re.compile(LOCATION_SPAN_RX),
     "calling_about": re.compile(r"calling (?:about|because of|in regard to|regarding) (?:my |the )?([^.,!?;]{3,60})", re.I),
